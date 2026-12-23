@@ -1,0 +1,3158 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head><body>
+<title>Ежелгі санау жүйелері</title>
+<meta name="description" content="«Зерде» жобасы: бес ежелгі санау жүйесінің интерактивті зертханасы">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Mono&family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap">
+<style>/* Layout: one reading column with full-width "bands" per section; the presentation's navy + warm orange identity carries over. */
+[hidden]{display:none!important}
+:root{
+  --paper:#f7f3ea; --card:#fffdf8; --ink:#16263d; --mute:#5d6a7a; --line:#e3dccd;
+  --navy:#183152; --accent:#d9662a; --on-navy:#f7f3ea;
+  --c-dec:#1f5fa8; --c-rom:#7a3e8e; --c-egy:#b07a12; --c-may:#1d8a6b; --c-bab:#b2492f;
+  --ok:#1d8a4b;
+  --display:"PT Serif",Georgia,"Times New Roman",serif;
+  --body:"PT Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"PT Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0e1a2b; --card:#15243a; --ink:#eef1f5; --mute:#9fb0c4; --line:#263a55;
+  --navy:#0a1422; --accent:#f08a4b; --on-navy:#eef1f5;
+  --c-dec:#6fa8ff; --c-rom:#c58ad8; --c-egy:#e6b54a; --c-may:#4fd1a8; --c-bab:#f08a6e; --ok:#4fd18a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0e1a2b; --card:#15243a; --ink:#eef1f5; --mute:#9fb0c4; --line:#263a55;
+  --navy:#0a1422; --accent:#f08a4b; --on-navy:#eef1f5;
+  --c-dec:#6fa8ff; --c-rom:#c58ad8; --c-egy:#e6b54a; --c-may:#4fd1a8; --c-bab:#f08a6e; --ok:#4fd18a; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--body)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,4.4vw,38px)}
+h3{font-size:19px}
+p{margin:0;max-width:68ch}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:20px}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:56px}
+.brand{font-family:var(--display);font-weight:700;font-size:18px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.nav{display:flex;gap:4px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--mute);font-size:14px;padding:6px 10px;border-radius:99px}
+.nav a:hover{color:var(--ink);background:var(--line)}
+.tools{display:flex;gap:6px;flex:none}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 11px;font-size:13px;font-weight:700}
+.pill.on{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+/* sections */
+section{padding-block:64px;border-bottom:1px solid var(--line)}
+section.band{background:var(--navy);color:var(--on-navy);border:0}
+section.band .mute{color:color-mix(in srgb,var(--on-navy) 72%,transparent)}
+.eyebrow{font:700 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.head{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;min-width:0}
+.band .card{background:color-mix(in srgb,var(--on-navy) 7%,transparent);border-color:color-mix(in srgb,var(--on-navy) 16%,transparent)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{border:0;background:var(--accent);color:#fff;font-weight:700;border-radius:10px;padding:10px 18px}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn:disabled{opacity:.4;cursor:default}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+/* hero / converter */
+.hero h1{font-size:clamp(34px,6.5vw,64px);max-width:15ch}
+.hero .q{font-size:clamp(18px,2.4vw,22px);color:var(--mute);max-width:52ch}
+.big-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:28px}
+.big-in input{font:700 clamp(40px,8vw,72px)/1 var(--mono);width:min(100%,8.5ch);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px;color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px;font:600 14px var(--mono)}
+.kzw{margin-top:12px;font-size:18px}
+.kzw b{font-family:var(--display)}
+.sys{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px;margin-top:26px}
+.sc{display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--c);}
+.sc .nm{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14px}
+.sc .nm span:last-child{color:var(--mute);font-weight:400}
+.sc .gw{min-height:96px;display:flex;align-items:center;justify-content:center;color:var(--c);padding:6px 0;overflow-x:auto}
+.sc .cnt{font:700 30px/1 var(--mono);color:var(--c)}
+.sc .cnt small{font:400 13px var(--body);color:var(--mute);margin-left:4px}
+.sc .meta{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:2px}
+.sc .na{font-size:13px;color:var(--mute);text-align:center}
+.race{display:flex;flex-direction:column;gap:6px;margin-top:22px}
+.rb{display:grid;grid-template-columns:90px 1fr 44px;gap:10px;align-items:center;font-size:14px}
+.rb i{display:block;height:14px;border-radius:7px;background:var(--c);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.rb b{font-family:var(--mono);text-align:right}
+details.how{margin-top:18px}
+details.how summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+.steps table{font:14px var(--mono)}
+/* glyphs */
+.gl{display:block;flex:none}
+.gg{display:inline-grid;gap:3px 4px;align-items:end;justify-items:center}
+.egy{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;justify-content:center}
+.bab{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center}
+.bplace{display:flex;gap:4px;align-items:center;padding:2px 4px}
+.may{display:flex;flex-direction:column;gap:8px;align-items:center}
+.mplace{display:flex;flex-direction:column;gap:4px;align-items:center;padding:4px 8px;border-bottom:1px dashed color-mix(in srgb,currentColor 35%,transparent)}
+.mplace:last-child{border-bottom:0}
+.txt{font-family:var(--display);font-weight:700;letter-spacing:.04em;overflow-wrap:anywhere;text-align:center}
+.txt.dec{font-size:44px;font-family:var(--mono)}
+.txt.rom{font-size:30px}
+.zero{opacity:.8}
+/* keyboard */
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700}
+.tabs button.on{background:var(--c);border-color:var(--c);color:#fff}
+.kbd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:760px){.kbd{grid-template-columns:1fr}}
+.kb-out{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;min-height:220px;color:var(--c)}
+.kb-out .val{font:700 48px/1 var(--mono);color:var(--ink)}
+.keys{display:flex;flex-wrap:wrap;gap:8px}
+.key{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--c)}
+.key small{color:var(--mute);font:600 12px var(--mono)}
+.key:active{transform:translateY(2px)}
+.plc{display:flex;flex-direction:column;gap:6px;border:1.5px dashed var(--line);border-radius:12px;padding:10px}
+.toast{min-height:22px;font-size:14px;color:var(--accent);font-weight:700;text-align:center}
+/* study */
+.slider{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.bigN{font:700 clamp(30px,5vw,46px)/1 var(--mono)}
+.tbl{overflow-x:auto}
+table.data{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+table.data th,table.data td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px}
+.verdict{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--ok) 13%,var(--card));color:var(--ink);font-size:15px}
+.verdict b{color:var(--ok)}
+.notes{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+/* charts */
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--mute);font:12px var(--body)}
+.chart .hl{fill:var(--accent)}
+.chart .bar{fill:color-mix(in srgb,var(--c-dec) 45%,transparent)}
+.chart .grid{stroke:var(--line)}
+.chart .mark{fill:var(--ok)}
+.band .chart text{fill:color-mix(in srgb,var(--on-navy) 70%,transparent)}
+.band .chart .grid{stroke:color-mix(in srgb,var(--on-navy) 18%,transparent)}
+.band .chart .bar{fill:color-mix(in srgb,var(--on-navy) 35%,transparent)}
+.basev{font:700 22px var(--mono);overflow-wrap:anywhere}
+/* clock */
+.clock{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.tri{display:flex;gap:12px;justify-content:center;align-items:flex-end;flex-wrap:wrap;color:var(--c-bab);min-height:110px}
+.tri>div,.lc>div{display:flex;flex-direction:column;align-items:center;gap:6px}
+.tri small,.lc small{font:12px var(--mono);color:var(--mute)}
+.lc{display:flex;gap:10px;justify-content:center;align-items:flex-end;flex-wrap:wrap;color:var(--c-may)}
+.sep{font:700 28px var(--mono);color:var(--mute)}
+/* experiment */
+.task{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.task .prob{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;color:var(--c);font:700 28px var(--display)}
+.ans{min-height:64px;min-width:200px;border:2px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:8px;color:var(--c)}
+.timer{font:700 20px var(--mono)}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* wheel */
+.wheel-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:760px){.wheel-wrap{grid-template-columns:1fr}}
+#wheelSvg{width:100%;max-width:420px;margin:0 auto;display:block;touch-action:none;cursor:grab}
+#wheelSvg text{font:700 16px var(--mono);fill:var(--ink)}
+.wsys{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.wsys .card{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--c);min-height:120px;justify-content:center}
+.wsys .card>span:last-child{font-size:12px;color:var(--mute)}
+/* card */
+.cardgen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+@media(max-width:760px){.cardgen{grid-template-columns:1fr}}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.fld input{font-size:17px;font-weight:400;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+#cardPrev{width:100%;height:auto;border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0/.18)}
+/* author */
+.hero-au{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:600px){.hero-au{grid-template-columns:1fr;justify-items:start}}
+.au-photo{width:200px;height:200px;max-width:100%;border-radius:50%;overflow:hidden;border:4px solid var(--accent);display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--on-navy) 8%,transparent);font:700 84px var(--display);color:var(--accent)}
+.au-photo img{width:100%;height:100%;object-fit:cover}
+.au-name{font:700 clamp(30px,5vw,46px)/1.05 var(--display)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:420px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fact{border:1px solid color-mix(in srgb,var(--on-navy) 18%,transparent);border-radius:12px;padding:10px 12px}
+.fact b{display:block;font:700 28px/1.1 var(--mono);color:var(--accent)}
+.fact span{font-size:13px;color:color-mix(in srgb,var(--on-navy) 75%,transparent)}
+.story p{max-width:none}
+.quote{margin:0;padding:18px 22px;border-left:4px solid var(--accent);font:italic 700 clamp(18px,2.6vw,24px)/1.35 var(--display)}
+.quote small{display:block;margin-top:6px;font:400 14px var(--body);color:color-mix(in srgb,var(--on-navy) 70%,transparent)}
+.band .data th,.band .data td{border-bottom-color:color-mix(in srgb,var(--on-navy) 15%,transparent)}
+.band .data th{color:color-mix(in srgb,var(--on-navy) 65%,transparent)}
+.band .tl{border-left-color:color-mix(in srgb,var(--on-navy) 20%,transparent)}
+.band .tl time{color:color-mix(in srgb,var(--on-navy) 65%,transparent)}
+.band .ph{border-color:color-mix(in srgb,var(--on-navy) 25%,transparent);color:color-mix(in srgb,var(--on-navy) 70%,transparent)}
+.chipsI{display:flex;flex-wrap:wrap;gap:8px}
+.chipsI span{border:1px solid color-mix(in srgb,var(--on-navy) 25%,transparent);border-radius:99px;padding:5px 12px;font-size:14px}
+/* cover */
+.cover{padding-block:48px 56px}
+.cv-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:820px){.cv-grid{grid-template-columns:1fr}}
+.cover h1{font-size:clamp(34px,6vw,60px);max-width:14ch}
+.cv-lead{font-size:clamp(17px,2vw,19px);max-width:56ch}
+.cv-au{background:var(--navy);color:var(--on-navy);border-radius:20px;padding:20px 20px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.cv-portrait{width:100%;max-width:330px;aspect-ratio:4/5;border-radius:16px;overflow:hidden;border:3px solid var(--accent);box-shadow:0 18px 40px rgb(0 0 0/.35)}.cv-portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.cv-au{--c-dec:#6fa8ff;--c-rom:#d7a6e6;--c-egy:#f0c45c;--c-may:#5fe0b8;--c-bab:#ff9a7f}
+.cv48{display:grid;grid-template-columns:80px 1fr 32px;align-items:center;gap:10px;width:100%;max-width:330px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--on-navy) 15%,transparent);text-align:left;font-size:14px}.cv48 .g{color:var(--c);display:flex;justify-content:center;transform:scale(.8)}.cv48 b{font-family:var(--mono);color:var(--c);text-align:right}
+.cv-sup{display:flex;gap:12px;align-items:center;text-align:left;width:100%;max-width:330px;margin-top:6px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--on-navy) 18%,transparent)}
+.cv-sup img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);flex:none}
+.cv-sup div{display:flex;flex-direction:column;gap:2px;min-width:0}.cv-sup b{font:700 15px/1.25 var(--display)}.cv-sup span:last-child{font-size:13px;color:color-mix(in srgb,var(--on-navy) 75%,transparent)}
+.sup-row{display:flex;gap:10px;align-items:center}.sup-row img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);flex:none}.sup-row small{opacity:.75}
+.cv-au .au-photo{width:170px;height:170px;font-size:72px}
+.cv-au .nm{font:700 28px/1.1 var(--display)}
+.cv-au .sub{font-size:15px;color:color-mix(in srgb,var(--on-navy) 78%,transparent)}
+.cv-au .role{font:700 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.cv-res{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:22px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.cv-res b{font:700 clamp(28px,4vw,40px)/1 var(--mono)}
+.cv-res .vs{color:var(--mute);font:700 20px var(--display)}
+.cv-res p{flex:1;min-width:200px;font-size:15px;color:var(--mute)}
+.cv-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin-top:34px}
+.cv-tile{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;transition:border-color .15s,transform .15s}
+.cv-tile:hover{border-color:var(--accent);transform:translateY(-2px)}
+.cv-tile i{font-style:normal;flex:none;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font:700 18px var(--mono)}
+.cv-tile span{font-size:15px;line-height:1.4}
+.cv-tile b{display:block;font-family:var(--display);font-size:16px;margin-bottom:2px}
+/* about */
+.qh{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.qh .card b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.formula{font:700 clamp(18px,3vw,26px) var(--display);text-align:center;padding:18px;border:2px solid var(--accent);border-radius:14px}
+.tl{display:flex;flex-direction:column;gap:0;border-left:2px solid var(--line);margin-left:6px}
+.tl>div{position:relative;padding:0 0 16px 20px}
+.tl>div::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.tl time{font:700 13px var(--mono);color:var(--mute)}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.ph{aspect-ratio:4/3;border-radius:12px;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:var(--mute);font-size:14px;overflow:hidden;max-width:100%}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ach{display:flex;flex-direction:column;gap:8px}
+.ach div{display:flex;gap:10px;align-items:baseline}
+.ach b{font-family:var(--mono);color:var(--accent);white-space:nowrap}
+footer{padding-block:40px;font-size:14px}
+/* QR overlay */
+.ov{position:fixed;inset:0;background:rgb(10 20 34/.82);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.ov .card{max-width:420px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.qrbox{background:#fff;padding:14px;border-radius:12px;width:min(320px,75vw)}
+.qrbox svg{width:100%;height:auto;display:block}
+
+.ph>div{display:flex;flex-direction:column;align-items:center;gap:4px}
+@media(max-width:600px){.brand{display:none}.sc .gw{min-height:80px}}
+</style>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#top">1 · 10 · 20 · 60</a>
+ <nav class="nav">
+  <a href="#convert" data-i="n1"></a><a href="#alisher" data-i="n0" class="pers"></a><a href="#keys" data-i="n2"></a><a href="#study" data-i="n3"></a><a href="#bases" data-i="n4"></a><a href="#clock" data-i="n5"></a><a href="#race" data-i="n6"></a><a href="#wheel" data-i="n7"></a><a href="#card" data-i="n8"></a><a href="#about" data-i="n9"></a>
+ </nav>
+ <div class="tools"><button class="pill" id="qrBtn" aria-label="QR">QR</button><button class="pill" data-lang="kz">ҚАЗ</button><button class="pill" data-lang="ru">РУС</button></div>
+</div></header>
+
+<main>
+<section id="top" class="cover"><div class="wrap">
+ <div class="cv-grid">
+  <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+   <span class="eyebrow" data-i="eyebrow"></span>
+   <h1 data-i="title"></h1>
+   <p class="q" style="font-size:clamp(18px,2.4vw,22px);color:var(--mute)" data-i="question"></p>
+   <p class="cv-lead" id="cvLead"></p>
+   <div class="row"><a class="btn" href="#convert" style="text-decoration:none" data-i="cvGo"></a><a class="btn ghost pers" href="#alisher" style="text-decoration:none;color:var(--ink)" data-i="cvAuthor"></a></div>
+  </div>
+  <div class="cv-au" id="cvAu"></div>
+ </div>
+ <div class="cv-res" id="cvRes"></div>
+ <h2 style="font-size:clamp(22px,3vw,28px);margin-top:40px" data-i="cvWhatT"></h2>
+ <div class="cv-tiles" id="cvTiles" style="margin-top:14px"></div>
+</div></section>
+
+<section id="convert" class="hero"><div class="wrap">
+ <div class="head">
+  <span class="eyebrow" data-i="cvConvE"></span>
+  <h2 data-i="cvConvT"></h2>
+  <p class="small mute pers" id="author"></p>
+ </div>
+ <div class="big-in">
+  <label for="numIn" class="eyebrow" data-i="typeNum"></label>
+  <input id="numIn" type="text" inputmode="numeric" autocomplete="off" value="48" aria-describedby="kzw">
+  <div class="chips" id="chips"></div>
+ </div>
+ <p class="kzw" id="kzw"></p>
+ <div class="sys" id="sysCards"></div>
+ <div class="race" id="raceBars"></div>
+ <details class="how"><summary data-i="howSum"></summary><div class="steps" id="steps"></div></details>
+</div></section>
+
+<section id="alisher" class="band pers"><div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+ <div class="head" style="margin:0"><span class="eyebrow" data-i="auEyebrow"></span><h2 data-i="auTitle"></h2></div>
+ <div class="hero-au">
+  <div class="au-photo" id="auPhoto"></div>
+  <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+   <div id="auId"></div>
+   <div class="facts" id="auFacts"></div>
+  </div>
+ </div>
+ <div class="grid2">
+  <div class="card story"><h3 data-i="auStoryT"></h3><div id="auStory" style="display:flex;flex-direction:column;gap:10px;margin-top:10px"></div></div>
+  <div style="display:flex;flex-direction:column;gap:16px">
+   <div class="card"><h3 data-i="auPathT"></h3><div class="tl" id="auPath" style="margin-top:12px"></div></div>
+   <div class="card"><h3 data-i="auCardT"></h3><table class="data" id="auCard" style="margin-top:6px"></table></div>
+  </div>
+ </div>
+ <blockquote class="quote" id="auQuote"></blockquote>
+ <div class="grid2">
+  <div class="card"><h3 data-i="aAch"></h3><div class="ach" id="aAchL" style="margin-top:10px"></div></div>
+  <div class="card" id="auIntBox"><h3 data-i="auInt"></h3><div class="chipsI" id="auInt" style="margin-top:10px"></div></div>
+ </div>
+ <div><h3 data-i="aPhotos" style="margin-bottom:12px"></h3><div class="photos" id="aPhotosL"></div></div>
+</div></section>
+
+<section id="keys"><div class="wrap">
+ <div class="head"><span class="eyebrow" data-i="kEyebrow"></span><h2 data-i="kTitle"></h2><p class="mute" data-i="kLead"></p></div>
+ <div class="tabs" id="kTabs"></div>
+ <div class="kbd">
+  <div class="card kb-out" id="kOut"></div>
+  <div class="card" style="display:flex;flex-direction:column;gap:12px"><div id="kKeys"></div><div class="toast" id="kToast" aria-live="polite"></div><div class="row"><button class="btn ghost" id="kBack" data-i="back"></button><button class="btn ghost" id="kClear" data-i="clear"></button></div><p class="small mute" data-i="kChallenge"></p></div>
+ </div>
+</div></section>
+
+<section id="study" class="band"><div class="wrap">
+ <div class="head"><span class="eyebrow" data-i="sEyebrow"></span><h2 data-i="sTitle"></h2><p class="mute" data-i="sLead"></p></div>
+ <div class="slider"><label for="nRange" class="small mute" data-i="sRange"></label><div class="bigN" id="nLabel"></div><input type="range" id="nRange" min="0" max="8" step="1" value="0"></div>
+ <div class="grid2">
+  <div class="card tbl"><table class="data" id="sTable"></table></div>
+  <div class="card"><svg class="chart" id="sChart" viewBox="0 0 460 250" role="img"></svg></div>
+ </div>
+ <div class="notes" id="sNotes"></div>
+</div></section>
+
+<section id="bases"><div class="wrap">
+ <div class="head"><span class="eyebrow" data-i="bEyebrow"></span><h2 data-i="bTitle"></h2><p class="mute" data-i="bLead"></p></div>
+ <div class="slider"><label for="bRange" class="small mute" data-i="bRangeL"></label><div class="bigN" id="bLabel"></div><input type="range" id="bRange" min="2" max="60" value="10"></div>
+ <div class="card"><div class="small mute" id="bNumLbl"></div><div class="basev" id="bNum"></div></div>
+ <div class="grid2" style="margin-top:16px">
+  <div class="card"><h3 data-i="bCh1"></h3><svg class="chart" id="bChart1" viewBox="0 0 460 230" role="img"></svg><p class="small mute" data-i="bCh1n"></p></div>
+  <div class="card"><h3 data-i="bCh2"></h3><svg class="chart" id="bChart2" viewBox="0 0 460 230" role="img"></svg><p class="small mute" data-i="bCh2n"></p></div>
+ </div>
+ <div class="card" style="margin-top:16px;border-left:4px solid var(--accent)"><h3 data-i="setunT"></h3><p data-i="setunP" style="margin-top:6px"></p></div>
+</div></section>
+
+<section id="clock"><div class="wrap">
+ <div class="head"><span class="eyebrow" data-i="cEyebrow"></span><h2 data-i="cTitle"></h2></div>
+ <div class="clock">
+  <div class="card"><h3 data-i="cBab"></h3><div class="tri" id="cBab"></div><p class="small mute" data-i="cBabN"></p></div>
+  <div class="card"><h3 data-i="cMaya"></h3><div class="lc" id="cMaya"></div><p class="small mute" data-i="cMayaN"></p></div>
+  <div class="card"><h3 data-i="cRom"></h3><div class="txt rom" id="cRom" style="color:var(--c-rom);padding:20px 0"></div><div style="color:var(--c-egy);display:flex;justify-content:center" id="cEgy"></div><p class="small mute" data-i="cRomN"></p></div>
+ </div>
+</div></section>
+
+<section id="race" class="band"><div class="wrap">
+ <div class="head"><span class="eyebrow" data-i="rEyebrow"></span><h2 data-i="rTitle"></h2><p class="mute" data-i="rLead"></p></div>
+ <div class="grid2">
+  <div class="card" id="rStage"></div>
+  <div class="card"><h3 data-i="rRes"></h3><svg class="chart" id="rChart" viewBox="0 0 460 210"></svg><div class="small mute" id="rInfo"></div><button class="btn ghost" id="rReset" style="margin-top:10px;font-size:13px;padding:6px 12px" data-i="rReset"></button></div>
+ </div>
+</div></section>
+
+<section id="wheel"><div class="wrap">
+ <div class="head"><span class="eyebrow" data-i="wEyebrow"></span><h2 data-i="wTitle"></h2><p class="mute" data-i="wLead"></p></div>
+ <div class="wheel-wrap">
+  <div><svg id="wheelSvg" viewBox="-210 -215 420 430" role="img"></svg><div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost" id="wPrev" aria-label="prev">◀</button><span class="bigN num" id="wVal"></span><button class="btn ghost" id="wNext" aria-label="next">▶</button><button class="btn" id="wSpin" data-i="wSpinB"></button></div></div>
+  <div class="wsys" id="wSys"></div>
+ </div>
+</div></section>
+
+<section id="card"><div class="wrap">
+ <div class="head"><span class="eyebrow" data-i="gEyebrow"></span><h2 data-i="gTitle"></h2><p class="mute" data-i="gLead"></p></div>
+ <div class="cardgen">
+  <div class="card" style="display:flex;flex-direction:column;gap:12px">
+   <label class="fld"><span data-i="gName"></span><input id="gName" maxlength="28"></label>
+   <label class="fld"><span data-i="gYear"></span><input id="gYear" inputmode="numeric" maxlength="4" value="2026"></label>
+   <button class="btn" id="gSave" data-i="gSave"></button>
+   <p class="small mute" id="gMsg"></p>
+  </div>
+  <div><canvas id="cardPrev" width="1080" height="1350"></canvas></div>
+ </div>
+</div></section>
+
+<section id="about"><div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+ <div class="head" style="margin:0"><span class="eyebrow" data-i="aEyebrow"></span><h2 data-i="aTitle"></h2></div>
+ <div class="qh"><div class="card"><b data-i="aQ"></b><p data-i="question"></p></div><div class="card"><b data-i="aH"></b><p data-i="aHyp"></p></div></div>
+ <div class="card"><h3 data-i="aDid"></h3><ol id="aSteps" style="margin:10px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:6px"></ol></div>
+ <div class="formula" data-i="aFormula"></div>
+ <div class="card tbl"><table class="data" id="aTable"></table></div>
+ <div class="grid2">
+  <div class="card"><h3 data-i="aConcl"></h3><ul id="aConclL" style="margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px"></ul></div>
+  <div class="card"><h3 data-i="aLearn"></h3><ul id="aLearnL" style="margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px"></ul></div>
+ </div>
+ <div class="grid2">
+  <div class="card"><h3 data-i="aDiary"></h3><p class="small mute" data-i="aDiaryN" style="margin:4px 0 12px"></p><div class="tl" id="aDiaryL"></div></div>
+  <div style="display:flex;flex-direction:column;gap:16px"><div class="card"><h3 data-i="aSrc"></h3><ul class="small" style="margin:8px 0 0;padding-left:18px"><li><a href="https://www.britannica.com/science/numeral" target="_blank" rel="noopener">Encyclopaedia Britannica — Numerals and numeral systems</a></li><li><a href="https://mathshistory.st-andrews.ac.uk/" target="_blank" rel="noopener">MacTutor History of Mathematics (St Andrews)</a></li><li>Lumen Learning — Mathematics for the Liberal Arts</li></ul></div></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap row" style="justify-content:space-between;align-items:flex-start">
+ <p class="small mute" id="credit" style="max-width:60ch"></p>
+ <button class="btn ghost" id="qrBtn2" style="font-size:14px" data-i="qrOpen"></button>
+</div></footer>
+<div class="ov" id="qrOv" hidden><div class="card"><h3 data-i="qrT"></h3><div class="qrbox" id="qrBox"></div><p class="small mute num" id="qrUrl"></p><button class="btn" id="qrClose" data-i="close"></button></div></div>
+
+<script>//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+</script>
+<script>/* ===== Сандар және таңбалар: таза функциялар ===== */
+const SYS=['dec','rom','egy','may','bab'];
+const BASE={dec:10,rom:10,egy:10,may:20,bab:60};
+const LIMIT={dec:1e12,rom:3999,egy:9999999,may:1e12,bab:1e12};
+function digits(n,b){const d=[];if(n===0)return[0];while(n>0){d.push(n%b);n=Math.floor(n/b)}return d.reverse()}
+const ROM=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+function toRoman(n){let r='';for(const[v,s]of ROM)while(n>=v){r+=s;n-=v}return r}
+const RV={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};
+function fromRoman(s){let t=0;for(let i=0;i<s.length;i++){const a=RV[s[i]],b=RV[s[i+1]]||0;t+=a<b?-a:a}return t}
+/* таңба саны — Автордың өлшемі. Позициялық жүйеде бос разрядқа бір таңба (нөл/бос орын белгісі) */
+function count(sys,n){
+ if(sys==='dec')return String(n).length;
+ if(sys==='rom')return toRoman(n).length;
+ if(sys==='egy')return String(n).split('').reduce((a,c)=>a+ +c,0);
+ if(sys==='may')return digits(n,20).reduce((a,v)=>a+(v?Math.floor(v/5)+v%5:1),0);
+ if(sys==='bab')return digits(n,60).reduce((a,v)=>a+(v?Math.floor(v/10)+v%10:1),0);
+}
+const places=(sys,n)=>sys==='rom'||sys==='egy'||sys==='dec'?String(n).length:digits(n,BASE[sys]).length;
+/* 1..N бойынша зерттеу: жалпы таңба, разряд саны */
+const STUDY_CACHE={};
+function study(N){if(STUDY_CACHE[N])return STUDY_CACHE[N];const r={};
+ for(const s of SYS){if(N>LIMIT[s]){r[s]=null;continue}let sym=0,pl=0;
+  if(s==='dec'){for(let n=1;n<=N;n++){const l=n<10?1:n<100?2:n<1e3?3:n<1e4?4:n<1e5?5:n<1e6?6:7;sym+=l;pl+=l}}
+  else if(s==='egy'){for(let n=1;n<=N;n++){let m=n,ds=0,l=0;while(m){ds+=m%10;m=(m-m%10)/10;l++}sym+=ds;pl+=l}}
+  else if(s==='rom'){for(let n=1;n<=N;n++){sym+=toRoman(n).length;pl+=String(n).length}}
+  else{const b=BASE[s],u=s==='may'?5:10;for(let n=1;n<=N;n++){let m=n;while(m){const v=m%b;sym+=v?Math.floor(v/u)+v%u:1;pl++;m=(m-v)/b}}}
+  r[s]={sym,pl,avg:sym/N,cost:sym/pl}}
+ return STUDY_CACHE[N]=r}
+/* таза позициялық жүйе: 1..N жазуға кететін разряд саны */
+function placesUpTo(N,b){let t=0,lo=1,k=1;while(lo<=N){const hi=Math.min(N,lo*b-1);t+=(hi-lo+1)*k;lo*=b;k++}return t}
+/* Майя ұзын санағы (GMT корреляциясы 584283) */
+function longCount(date){const jdn=Math.floor(date.getTime()/864e5+2440587.5),d=jdn-584283;
+ return [Math.floor(d/144000),Math.floor(d%144000/7200),Math.floor(d%7200/360),Math.floor(d%360/20),d%20]}
+/* қазақша сан есім */
+const KU=['','бір','екі','үш','төрт','бес','алты','жеті','сегіз','тоғыз'],KT=['','он','жиырма','отыз','қырық','елу','алпыс','жетпіс','сексен','тоқсан'];
+function kz3(n){const h=Math.floor(n/100),t=Math.floor(n%100/10),u=n%10,w=[];if(h)w.push(h>1?KU[h]+' жүз':'жүз');if(t)w.push(KT[t]);if(u)w.push(KU[u]);return w.join(' ')}
+function kazakh(n){if(n===0)return'нөл';const sc=[[1e9,'миллиард'],[1e6,'миллион'],[1e3,'мың']],w=[];
+ for(const[v,name]of sc){const c=Math.floor(n/v)%1000;if(c)w.push(c===1&&v===1e3?'мың':kz3(c)+' '+name)}const r=n%1000;if(r)w.push(kz3(r));return w.join(' ')}
+
+/* ===== SVG таңбалар (автор сызбасы негізінде) ===== */
+const sv=(w,h,body,cls)=>`<svg class="gl ${cls||''}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${body}</svg>`;
+const G={
+ e0:()=>sv(6,30,'<rect x="1.5" y="2" width="3" height="26" rx="1.5" fill="currentColor"/>'),
+ e1:()=>sv(18,30,'<path d="M3 28V13a6 6 0 0 1 12 0v15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'),
+ e2:()=>sv(24,30,'<path d="M12 15a3 3 0 1 1 3 3a6 6 0 1 1 -6-6a9 9 0 1 1 -2 17.5M4 28h3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'),
+ e3:()=>sv(20,30,'<path d="M10 29V12M10 12c-6-1-8-6-6-10M10 12c6-1 8-6 6-10M10 12c0-4 0-7 0-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4 29h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'),
+ e4:()=>sv(14,30,'<path d="M5 29V8a3 3 0 0 1 6 0v6l-3 3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'),
+ e5:()=>sv(22,30,'<ellipse cx="11" cy="9" rx="6" ry="7" fill="currentColor"/><path d="M11 16c-4 4 4 7 0 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'),
+ e6:()=>sv(26,30,'<circle cx="13" cy="6" r="3.5" fill="currentColor"/><path d="M13 10v9M13 12l-8-8M13 12l8-8M7 28l6-9 6 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'),
+ bu:()=>sv(14,26,'<path d="M1 1h12l-6 8z" fill="currentColor"/><rect x="5.6" y="7" width="2.8" height="18" rx="1" fill="currentColor"/>'),
+ bt:()=>sv(14,22,'<path d="M13 1L2 11l11 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M13 1v4L6 11l7 6v4L2 11z" fill="currentColor"/>'),
+ b0:()=>sv(16,22,'<path d="M2 4h6l-3 4zM3.4 7h1.2l5 13h-1.4zM8 2h6l-3 4zM9.4 5h1.2l5 13h-1.4z" fill="currentColor" opacity=".55"/>','zero'),
+ md:()=>sv(12,12,'<circle cx="6" cy="6" r="4.6" fill="currentColor"/>'),
+ mb:()=>sv(46,9,'<rect x="1" y="1" width="44" height="7" rx="3.5" fill="currentColor"/>'),
+ m0:()=>sv(40,20,'<path d="M3 10c4-9 30-9 34 0c-4 9-30 9-34 0z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 6c2 3 2 5 0 8M20 5v10M28 6c-2 3-2 5 0 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>','zero')};
+const grid=(html,cols)=>`<span class="gg" style="grid-template-columns:repeat(${cols},auto)">${html}</span>`;
+function rep(fn,k,maxc){if(!k)return'';const cols=k<=maxc?k:Math.ceil(k/2);return grid(fn().repeat(k),cols)}
+function glyphs(sys,n){
+ if(sys==='dec')return`<span class="txt dec">${n}</span>`;
+ if(sys==='rom')return n>LIMIT.rom?'':`<span class="txt rom">${toRoman(n)}</span>`;
+ if(sys==='egy'){if(n>LIMIT.egy)return'';const ds=String(n).split('').map(Number),L=ds.length;
+  return`<span class="egy">${ds.map((d,i)=>d?`<span class="grp">${rep(G['e'+(L-1-i)],d,4)}</span>`:'').join('')}</span>`}
+ if(sys==='may')return`<span class="may">${digits(n,20).map(v=>`<span class="mplace">${v?`${v%5?grid(G.md().repeat(v%5),v%5):''}${G.mb().repeat(Math.floor(v/5))}`:G.m0()}</span>`).join('')}</span>`;
+ if(sys==='bab')return`<span class="bab">${digits(n,60).map(v=>`<span class="bplace">${v?`${rep(G.bt,Math.floor(v/10),3)}${rep(G.bu,v%10,3)}`:G.b0()}</span>`).join('')}</span>`;
+}
+/* аудару қадамдары: қалдықпен бөлу */
+function steps(n,b){const r=[];let m=n;if(m===0)return r;while(m>0){r.push([m,b,Math.floor(m/b),m%b]);m=Math.floor(m/b)}return r}
+if(typeof module!=='undefined')module.exports={study,placesUpTo,count,toRoman,fromRoman,kazakh,longCount,digits,glyphs};
+
+/* ===== Баптаулар: осы жерді өзгертуге болады ===== */
+const CONFIG={
+ /* ANON:true — қазылар алқасына арналған нұсқа (Ереже 4.8, 4.17): аты-жөн, мектеп, жетекші, фото көрсетілмейді */
+ anon:true,
+ /* --- Автор туралы. Бос қалған өрістер сайтта көрсетілмейді --- */
+ name:{kz:'',ru:''},
+ surname:{kz:'',ru:''},
+ gradeLabel:{kz:'',ru:''},            /* тегі */
+ age:10, grade:5,
+ school:{kz:'',ru:''}, /* нақты атауын жазыңыз */
+ city:{kz:'',ru:''},
+ supervisor:{kz:'',ru:''},         /* ғылыми жетекші */
+ supervisorRole:{kz:'',ru:''},
+ supervisorPhoto:'',
+ authorPhoto:'',
+ coverPhoto:'',                   /* мысалы 'photos/alisher.jpg' */
+ interests:{kz:[],ru:[]},          /* мысалы ['шахмат','робототехника'] */
+ author:{kz:'',ru:''},
+ /* автордың эксперименті (8-кесте): 20 қосу мысалына кеткен орташа уақыт, секунд. Толтырсаңыз, графикте көрсетіледі. */
+ myExperiment:null, /* мысалы: {dec:4.1, rom:11.5, egy:15.2} — бір мысалға кеткен секунд */
+ photos:[ /* {src:'photos/maket.jpg', kz:'Картон макет', ru:'Картонный макет'} */ ],
+ photoSlots:[{kz:'«Ежелгі сандар дөңгелегі» — картон макет',ru:'«Колесо древних чисел» — картонный макет'},{kz:'Майя тақтасы',ru:'Доска майя'},{kz:'Мектеп кезеңіндегі қорғау',ru:'Защита на школьном этапе'},{kz:'Зерттеу стенді',ru:'Стенд исследования'}],
+ achievements:[]
+};
+const T={
+ n0:['Автор','Автор'],n1:['Аудармашы','Переводчик'],n2:['Пернетақта','Клавиатура'],n3:['Тексеру','Проверка'],n4:['Негіздер','Основания'],n5:['Уақыт','Время'],n6:['Жарыс','Эксперимент'],n7:['Дөңгелек','Колесо'],n8:['Карта','Открытка'],n9:['Зерттеу','Исследование'],
+ eyebrow:['«Зерде» · 2026–2027 · Математика және қолданбалы математика','«Зерде» · 2026–2027 · Математика и прикладная математика'],
+ title:['Ежелгі халықтардың санау жүйелері','Системы счисления древних народов'],
+ question:['Қай жүйемен жазу үнемді және неліктен ондық жүйе жеңді?','Какой системой записывать экономнее и почему победила десятичная?'],
+ typeNum:['Кез келген санды жазыңыз','Введите любое число'],
+ sysName:{dec:['Ондық','Десятичная'],rom:['Рим','Римская'],egy:['Мысыр','Египетская'],may:['Майя','Майя'],bab:['Вавилон','Вавилонская']},
+ sysKind:{dec:['негізі 10','основание 10'],rom:['аддитивті','аддитивная'],egy:['аддитивті','аддитивная'],may:['негізі 20','основание 20'],bab:['негізі 60','основание 60']},
+ signs:['таңба','знаков'],placesL:['разряд','разрядов'],costL:['бір разрядтың бағасы','цена одного разряда'],timesL:['ондықтан','от десятичной'],
+ notRom:['Рим жүйесінде стандартты түрде 3999-дан үлкен сан жазылмайды','Стандартной римской записью нельзя записать число больше 3999'],
+ notEgy:['Мысыр иероглифтері 9 999 999-ға дейін жетеді','Египетские иероглифы доходят только до 9 999 999'],
+ kzWord:['Қазақша:','По-казахски:'],kzDec:['қазақ тілінде де санау ондық','в казахском языке счёт тоже десятичный'],
+ howSum:['Компьютер қалай аударады? (қалдықпен бөлу)','Как переводит компьютер? (деление с остатком)'],
+ stepRead:['Қалдықтарды төменнен жоғары оқимыз','Остатки читаем снизу вверх'],
+ kEyebrow:['Кері аударма','Обратный перевод'],kTitle:['Ежелгі пернетақта','Древняя клавиатура'],
+ kLead:['Таңбаларды басып, санды ежелгі жүйеде құрастырыңыз — сайт оны оқып береді.','Нажимайте на знаки и соберите число в древней системе — сайт его прочитает.'],
+ kChallenge:['Тапсырма: туған жылыңызды мысырша немесе майяша жазып көріңіз.','Задание: попробуйте записать год своего рождения по-египетски или на языке майя.'],
+ back:['⌫ Өшіру','⌫ Стереть'],clear:['Тазалау','Очистить'],addPlace:['+ жаңа разряд','+ новый разряд'],
+ carryEgy:['10 бірдей таңба → келесі таңбаның біреуі','10 одинаковых знаков → один следующий'],carryPos:['Разряд толды → жоғарғы разрядқа бір қосылды','Разряд заполнен → +1 в старший разряд'],
+ romOk:['Стандартты жазба ✓','Стандартная запись ✓'],romBad:['Стандартты емес жазба. Дұрысы:','Нестандартная запись. Правильно:'],
+ placeL:['разряд','разряд'],
+ sEyebrow:['Компьютер тексерді','Компьютер проверил'],sTitle:['500 жазбаны қолмен санадым. Енді — миллионын','500 записей я посчитал вручную. Теперь — миллион'],
+ sLead:['1-ден N-ге дейінгі әр сан бес жүйеде жазылып, таңбалары саналады. Ползунокты жылжытып, зерттеуді үлкен сандарға жалғастырыңыз.','Каждое число от 1 до N записывается в пяти системах, знаки считаются. Двигайте ползунок и продолжите исследование на больших числах.'],
+ sRange:['Ауқым: 1-ден N-ге дейін','Диапазон: от 1 до N'],
+ thSys:['Жүйе','Система'],thSym:['Таңба','Знаков'],thAvg:['Бір санға','На число'],thPl:['Разряд','Разрядов'],thCost:['Бағасы','Цена'],thX:['× ондық','× дес.'],
+ matchMine:['Автордың қолмен санағанымен толық сәйкес келді:','Полностью совпало с ручным подсчётом автора:'],
+ orderSame:['Жүйелердің реті 1–100 аралығындағыдай ма?','Порядок систем такой же, как на 1–100?'],
+ decWins:['Ондық жүйе бұл ауқымда да ең қысқа','Десятичная и здесь самая короткая'],
+ romGone:['Рим жүйесі 3999-дан әрі стандартты түрде жаза алмайды — кестеден шықты','Римская система не пишет дальше 3999 — выбыла из таблицы'],
+ egyNote:['Мысыр разрядының бағасы 4,5-ке жақындайды: бұл — 0-ден 9-ға дейінгі цифрлардың орташасы','Цена египетского разряда стремится к 4,5 — это среднее цифр от 0 до 9'],
+ babNote:['Вавилон разрядының бағасы өседі: сандар үлкейген сайын әр разрядқа көбірек сына кетеді','Цена вавилонского разряда растёт: с ростом чисел в каждый разряд уходит больше клиньев'],
+ yes:['иә','да'],no:['жоқ','нет'],
+ bEyebrow:['Әрі қарай: екілік жүйе','Дальше: двоичная система'],bTitle:['Кез келген негіз — 2-ден 60-қа дейін','Любое основание — от 2 до 60'],
+ bLead:['Автордың келесі қадамы — екілік жүйені салыстыру. Ползунокпен негізді таңдаңыз: 2 — компьютердің тілі, 10 — біздің, 20 — майя, 60 — вавилон.','Следующий шаг автора — сравнить двоичную систему. Выберите основание: 2 — язык компьютера, 10 — наш, 20 — майя, 60 — Вавилон.'],
+ bRangeL:['Негізі','Основание'],
+ bNumLbl:['санының жазылуы','в этой системе'],
+ bCh1:['1–100 сандарын жазуға кететін разряд саны','Сколько разрядов нужно для чисел 1–100'],
+ bCh1n:['Жасыл нүктелер — Автор қолмен есептеген 6 негіз (580, 272, 192, 185, 181, 141). Компьютер барлығын растады.','Зелёные точки — 6 оснований, посчитанных автором вручную (580, 272, 192, 185, 181, 141). Компьютер подтвердил все.'],
+ bCh2:['«Құрылғының бағасы»: негіз × разряд саны','«Цена устройства»: основание × число разрядов'],
+ bCh2n:['Әр разрядта b түрлі күй керек (абакта b моншақ) деп есептесек, ең арзаны — 3 негізі.','Если в каждом разряде нужно b состояний (b бусин на счётах), дешевле всего — основание 3.'],
+ setunT:['Ал неге 3? «Сетунь» компьютері','Почему 3? Компьютер «Сетунь»'],
+ setunP:['Автордың формуласы «разряд саны × бір разрядтың бағасы» информатикада да бар: инженерлер санау жүйесінің үнемділігін дәл осылай бағалайды. Есеп бойынша ең үнемді негіз — 3. Сондықтан 1958 жылы Мәскеу мемлекеттік университетінде Николай Брусенцов үштік жүйемен жұмыс істейтін «Сетунь» компьютерін жасады. Бүгінгі компьютерлер екілік жүйені таңдады: екі күйді (ток бар/жоқ) жасау оңай.','Формула автора «число разрядов × цена разряда» есть и в информатике: инженеры так же оценивают экономичность системы счисления. По расчёту самое экономичное основание — 3. Поэтому в 1958 году в МГУ Николай Брусенцов построил троичный компьютер «Сетунь». Современные компьютеры выбрали двоичную систему: два состояния (ток есть/нет) сделать проще.'],
+ cEyebrow:['Ежелгі жүйелер бүгін де тірі','Древние системы живы и сегодня'],cTitle:['Қазір сағат неше — вавилонша?','Который час — по-вавилонски?'],
+ cBab:['Вавилон сағаты','Вавилонские часы'],cBabN:['Сағат, минут, секунд — үш алпыстық разряд. Сағатта 60 минут болуы — Вавилонның мұрасы.','Часы, минуты, секунды — три шестидесятеричных разряда. 60 минут в часе — наследство Вавилона.'],
+ hL:['сағат','часы'],mL:['минут','минуты'],secL:['секунд','секунды'],
+ cMaya:['Майя күнтізбесі: бүгінгі күн','Календарь майя: сегодняшний день'],
+ cMayaN:['Ұзын санақ: бактун · катун · тун · виналь · кин. Үшінші разряд 18 × 20 = 360 күн — Автор күнделігінде (10.08) осы ерекшелік туралы жазған. Ал зерттеуде таза 20-дық нұсқа алынды.','Длинный счёт: бактун · катун · тун · виналь · кин. Третий разряд 18 × 20 = 360 дней — об этой особенности автор записал в дневнике (10.08). В исследовании взят чистый 20-ричный вариант.'],
+ cRom:['Римше бүгінгі күн','Сегодняшняя дата по-римски'],cRomN:['Төменде — биылғы жыл мысыр иероглифтерімен.','Ниже — текущий год египетскими иероглифами.'],
+ rEyebrow:['Эксперименттің жалғасы','Продолжение эксперимента'],rTitle:['Кім жылдам қосады?','Кто быстрее сложит?'],
+ rLead:['Автор 20 қосу мысалын үш жүйеде шығарып, уақытын өлшеді. Енді сіздің кезегіңіз: үш жүйеде үш-үш мысал. Жүйелердің реті әр қатысушыда ауысады — Автор де солай істеген.','Автор решил 20 примеров на сложение в трёх системах и засёк время. Теперь ваша очередь: по три примера в трёх системах. Порядок систем у каждого участника меняется — Автор делал так же.'],
+ rName:['Есіміңіз (міндетті емес)','Ваше имя (необязательно)'],rStart:['Бастау','Начать'],rTask:['мысал','пример'],rDone:['Дайын!','Готово!'],
+ rYour:['Сіздің нәтижеңіз: бір мысалға орташа','Ваш результат: в среднем на пример'],rAgain:['Келесі қатысушы','Следующий участник'],
+ rRes:['Нәтижелер (осы құрылғыдағы қатысушылар)','Результаты (участники на этом устройстве)'],rInfo:['Қатысушылар','Участников'],rMine:['Автор','Автор'],rAvg:['Қатысушылар','Участники'],
+ rReset:['Нәтижелерді тазалау','Очистить результаты'],sec:['с','с'],rCheck:['Тексеру','Проверить'],rWrong:['Қате — қайта көріңіз','Неверно — попробуйте ещё'],
+ wEyebrow:['Макеттің цифрлық егізі','Цифровой двойник макета'],wTitle:['Ежелгі сандар дөңгелегі','Колесо древних чисел'],
+ wLead:['Автордың картон макетінің электронды нұсқасы. Дөңгелекті саусақпен айналдырыңыз — жоғарғы көрсеткіштегі сан бес жүйеде көрінеді.','Электронная версия картонного макета автора. Вращайте колесо пальцем — число под стрелкой показывается в пяти системах.'],
+ gEyebrow:['Естелікке','На память'],gTitle:['Есіміңіз бен жылыңыз — бес жүйеде','Ваше имя и год — в пяти системах'],
+ gLead:['Есіміңіз бен туған жылыңызды жазыңыз — сайт ежелгі жазулармен карта жасайды.','Введите имя и год рождения — сайт сделает открытку с древними записями.'],
+ gName:['Есіміңіз','Ваше имя'],gYear:['Жыл','Год'],gSave:['Картаны жүктеу (PNG)','Скачать открытку (PNG)'],gSaved:['Карта сақталды','Открытка сохранена'],gNoSave:['Бұл жерде жүктеу жабық — суретке түсіріп алыңыз','Здесь скачивание закрыто — сделайте снимок экрана'],
+ gFrom:['Автордың «Ежелгі санау жүйелері» зерттеуінен','Из исследования автора «Системы счисления древних народов»'],
+ aEyebrow:['Жоба туралы','О проекте'],aTitle:['Зерттеу қалай өтті','Как прошло исследование'],
+ aQ:['Зерттеу сұрағы','Вопрос исследования'],aH:['Болжам','Гипотеза'],
+ aHyp:['Жүйеде әртүрлі таңба неғұрлым аз болса, бір санды жазуға соғұрлым көп таңба керек. Әліпбиді қысқартсаң — сөз ұзарады.','Чем меньше в системе разных знаков, тем больше знаков нужно, чтобы записать число. Сократишь алфавит — удлинится слово.'],
+ aDid:['Мен не істедім','Что я сделал'],
+ aDidL:[['Мысыр, вавилон, рим, майя және ондық жүйенің ережесін зерделедім','Изучил правила египетской, вавилонской, римской, майя и десятичной систем'],['«Бір санды жазуға кеткен таңба саны» деген ортақ өлшем таңдадым','Выбрал общую меру — «число знаков на запись одного числа»'],['1-ден 100-ге дейінгі әр санды бес жүйеде жазып, таңбаларын санадым — 500 жазба','Записал каждое число от 1 до 100 в пяти системах и посчитал знаки — 500 записей'],['«Ежелгі сандар дөңгелегі» макетін картоннан жасадым','Сделал из картона макет «Колесо древних чисел»'],['20 қосу мысалын үш жүйеде орындап, уақытымды өлшедім','Решил 20 примеров на сложение в трёх системах и засёк время']],
+ aFormula:['барлық таңба = разряд саны × бір разрядтың бағасы','все знаки = число разрядов × цена одного разряда'],
+ aConcl:['Қорытынды','Выводы'],
+ aConclL:[['Ондық жүйе ең үнемді: 1–100 үшін 192 таңба, мысыр жүйесінде 901','Десятичная система самая экономная: 192 знака на 1–100, у египетской 901'],['Негізі бірдей үш жүйеде (ондық, рим, мысыр) разряд саны бірдей — 192, айырма тек бағада','У трёх систем с одним основанием (десятичная, римская, египетская) разрядов одинаково — 192, разница только в цене'],['Бастапқы болжам таза позициялық жүйелерде ғана мінсіз орындалады','Исходная гипотеза идеально выполняется только в чисто позиционных системах'],['Ондық жүйе жеңді: разрядқа бір таңба, он таңбаны бала да жаттайды, нөл мен орын мәні бағандап есептеуге мүмкіндік береді','Десятичная победила: один знак на разряд, десять цифр запомнит и ребёнок, ноль и позиция позволяют считать столбиком']],
+ aLearn:['Мен не үйрендім','Чему я научился'],
+ aLearnL:[['Ең қиыны — жүз санды бес жүйеде жазып, таңбаларын мұқият санау','Самое трудное — записать сто чисел в пяти системах и аккуратно посчитать знаки'],['Ең үлкен қатем — алғашында заңдылықтан рим жүйесі шығып кетті деп ойладым; қайта тексергенде мысыр екенін таптым','Самая большая ошибка — сначала решил, что из закономерности выпадает римская система; при перепроверке оказалось — египетская'],['Өзіме шығарған ереже: көп деректі бір-ақ рет санауға болмайды','Правило, которое я вывел: много данных нельзя считать только один раз']],
+ aDiary:['Зерттеу күнделігі','Дневник исследования'],aDiaryN:['Түпнұсқа жазбалардан қысқаша','Кратко из оригинальных записей'],
+ aAch:['Жетістіктер','Достижения'],aSrc:['Дереккөздер','Источники'],aPhotos:['Фотосуреттер','Фотографии'],phEmpty:['Фото осында болады','Здесь будет фото'],
+ credit:['Сайт туралы: идея, зерттеу деректері, мәтіндер мен таңба сызбалары — автордікі. Бағдарламалық код жасанды интеллект (Claude) көмегімен жазылды. Барлық есептеулерді сайт браузерде өзі жүргізеді, интернетсіз де жұмыс істейді.','О сайте: идея, данные исследования, тексты и рисунки знаков — авторские. Программный код написан с помощью искусственного интеллекта (Claude). Все расчёты сайт выполняет прямо в браузере, работает и без интернета.'],
+ auEyebrow:['Автор және жобаның тарихы','Автор и история проекта'],auTitle:['Таныс болыңыз: жас зерттеуші','Знакомьтесь: юный исследователь'],
+ auGrade:['-сынып оқушысы','-го класса ученик'],auAge:['жас','лет'],
+ fAge:['жас','лет'],fGrade:['сынып','класс'],fWeeks:['апта деректер жинау','недель сбора данных'],fRec:['қолмен жазба','записей вручную'],fSys:['санау жүйесі','систем счисления'],fExp:['эксперимент мысалы','примеров в эксперименте'],
+ auStoryT:['Бәрі қалай басталды','С чего всё началось'],
+ auStory:[['2026 жылдың тамызында автор рим цифрлары туралы оқып отырып, бір сұраққа тап болды: олармен көбейту неге сонша қиын? Алғашында тақырып тек рим цифрларымен шектелді, бірақ сұрақ кеңейе берді: ал мысырлықтар, вавилондықтар, майялар қалай санады? Қай жүйемен жазу үнемді және неліктен бүкіл әлем ондық жүйеге көшті?','В августе 2026 года, читая о римских цифрах, автор задумался: почему ими так трудно умножать? Сначала тема ограничивалась римскими цифрами, но вопрос рос: а как считали египтяне, вавилоняне, майя? Какой системой записывать экономнее и почему весь мир перешёл на десятичную?'],
+  ['«Қайсысы әдемі» деп салыстыру мүмкін емес — оны өлшеуге болмайды. Сондықтан ол өлшенетін өлшем ойлап тапты: бір санды жазуға кететін таңба саны. Алты апта бойы 1-ден 100-ге дейінгі әр санды бес жүйеде қолмен жазып, 500 жазбаның таңбаларын санады. Қателеспес үшін бүкіл есепті екі түрлі күні қайталады — сонда 43 пен 44 сандарынан екі қате тапты.','Сравнивать «какая красивее» нельзя — это не измерить. Поэтому он придумал измеримую величину: число знаков на запись одного числа. Шесть недель он вручную записывал каждое число от 1 до 100 в пяти системах и считал знаки 500 записей. Чтобы не ошибиться, повторил весь подсчёт в два разных дня — и нашёл две ошибки, в числах 43 и 44.'],
+  ['Ең маңызды сәт — қателік. Алғашында ол заңдылықтан рим жүйесі шығып кетті деп ойлады. Қайта тексергенде мысыр жүйесі екенін тапты және оның себебін түсіндіру үшін өз формуласын шығарды: барлық таңба = разряд саны × бір разрядтың бағасы. Содан кейін картон «Ежелгі сандар дөңгелегін» жасап, үш жүйеде 20 қосу мысалымен эксперимент жүргізді.','Самый важный момент — ошибка. Сначала он решил, что из закономерности выпадает римская система. При перепроверке оказалось — египетская, и чтобы объяснить почему, он вывел свою формулу: все знаки = число разрядов × цена одного разряда. Потом сделал картонное «Колесо древних чисел» и провёл эксперимент: 20 примеров на сложение в трёх системах.']],
+ auPathT:['Жобаның жолы','Путь проекта'],
+ auPath:[['тамыз 2026','Идея: рим цифрларымен көбейту неге қиын?','Идея: почему римскими цифрами трудно умножать?'],['тамыз 2026','500 жазба, ережелер, екі рет тексеру','500 записей, правила, двойная проверка'],['қыркүйек 2026','Макет, эксперимент, жұмысты рәсімдеу','Макет, эксперимент, оформление работы'],['2026','Антиплагиат тексерісі және мектеп кезеңінде қорғау','Проверка на антиплагиат и защита на школьном этапе'],['қазір','Қалалық кезең: макеттің орнына — интерактивті сайт','Городской этап: вместо макета — интерактивный сайт']],
+ auCardT:['Жоба туралы','О проекте'],
+ auCard:[['Конкурс','Конкурс','«Зерде» республикалық ғылыми жобалар конкурсы, 2026–2027','Республиканский конкурс научных проектов «Зерде», 2026–2027'],['Бағыт','Направление','Жаратылыстану-математикалық','Естественно-математическое'],['Секция','Секция','Математика және қолданбалы математика','Математика и прикладная математика'],['Санат','Категория','Орта буын (5–8 сынып)','Средняя ступень (5–8 классы)'],['Түрі','Тип','Жеке жоба','Индивидуальный проект']],
+ auSup:['Ғылыми жетекші','Научный руководитель'],
+ auQuote:['«Көп деректі бір-ақ рет санауға болмайды»','«Много данных нельзя считать только один раз»'],auQuoteBy:['Автордың өзіне шығарған ережесі','Правило, которое автор вывел для себя'],
+ auInt:['Қызығушылықтары','Интересы'],
+ cvLead:['',''],
+ cvGo:['Зерттеуді бастау ↓','Начать исследование ↓'],cvAuthor:['Автор туралы','Об авторе'],cvRole:['Жоба авторы','Автор проекта'],cvSup:['Ғылыми жетекші','Научный руководитель'],
+ cvRes:['1-ден 100-ге дейінгі сандарды жазу үшін ондық жүйеге 192 таңба, ал мысыр жүйесіне 901 таңба керек. Автор мұны 500 жазбаны қолмен санап тапты — сайттағы компьютер оны дәл растады.','Чтобы записать числа от 1 до 100, десятичной системе нужно 192 знака, а египетской — 901. Автор получил это, посчитав 500 записей вручную, — компьютер на сайте подтвердил каждую цифру.'],
+ cvWhatT:['Бұл сайтта не ашылады','Что раскрывает этот сайт'],
+ cvConvE:['Аудармашы','Переводчик'],cvConvT:['Кез келген сан — бес ежелгі жүйеде','Любое число — в пяти древних системах'],
+ cvT:[['#convert','5','Аудармашы','Переводчик','Кез келген сан бірден бес жүйеде: мысыр, вавилон, рим, майя және ондық','Любое число сразу в пяти системах: египетской, вавилонской, римской, майя и десятичной'],
+  ['#study','✓','Компьютер тексерді','Компьютер проверил','500 қолмен жазба расталды, зерттеу миллионға дейін жалғасады','500 ручных записей подтверждены, исследование продолжается до миллиона'],
+  ['#bases','2','Неге ондық жүйе жеңді','Почему победила десятичная','Кез келген негіз 2-ден 60-қа дейін және ең үнемді негіз қайсы','Любое основание от 2 до 60 и какое из них самое экономное'],
+  ['#keys','⌨','Ежелгі пернетақта','Древняя клавиатура','Таңбаларды басып, санды мысырша, римше, майяша құрастырыңыз','Нажимайте знаки и собирайте числа по-египетски, по-римски, на языке майя'],
+  ['#clock','◷','Тірі уақыт','Живое время','Вавилон сағаты және майя күнтізбесіндегі бүгінгі күн','Вавилонские часы и сегодняшний день в календаре майя'],
+  ['#race','⚡','Эксперимент','Эксперимент','Қай жүйеде қосу жылдам — өзіңіз байқап көріңіз','В какой системе быстрее складывать — проверьте сами'],
+  ['#wheel','◎','Сандар дөңгелегі','Колесо чисел','Картон макеттің цифрлық егізі: айналдырып көріңіз','Цифровой двойник картонного макета: покрутите его'],
+  ['#about','§','Зерттеу туралы','Об исследовании','Сұрақ, болжам, формула, қорытынды және күнделік','Вопрос, гипотеза, формула, выводы и дневник']],
+ cvLeadA:['Бұл — «Зерде» конкурсына арналған ғылыми жобаның интерактивті нұсқасы. Сайт картон макеттің орнына жасалды: мұнда зерттеудің әр нәтижесін өз көзіңізбен тексеріп, ежелгі сандармен өзіңіз жұмыс істей аласыз.','Это интерактивная версия научного проекта для конкурса «Зерде». Сайт сделан вместо картонного макета: здесь каждый результат исследования можно проверить своими глазами и самому поработать с древними числами.'],
+ cv48:['Бір ғана сан — бес түрлі жазба','Одно число — пять разных записей'],
+ qrOpen:['QR-код: сайтты телефоннан ашу','QR-код: открыть сайт на телефоне'],qrT:['Телефонмен сканерлеңіз','Отсканируйте телефоном'],close:['Жабу','Закрыть'],wSpinB:['🎡 Айналдыру','🎡 Крутить']
+};
+const DIARY=[['05.08','Идеяның тууы: рим цифрларымен көбейту неге қиын екенін ойладым. Тақырыпты бес жүйеге кеңейттім.'],['07.08','«Бір санды жазуға кеткен таңба саны» деген өлшем таңдадым. «Қайсысы әдемі» деген өлшенбейді.'],['10.08','Britannica, MacTutor, Lumen Learning оқыдым. Майя күнтізбесінде екінші разряд 18 екенін білдім.'],['12.08','Әр жүйеде сан жазу ережесін бекіттім. Римде 4-ті IIII деп те жазуға болады — стандартты IV алдым.'],['14.08','Мысыр, вавилон және майя таңбаларын сызып жаттықтым.'],['17–21.08','1-ден 100-ге дейінгі сандарды бес жүйеде жазып, таңбаларын санадым. 61–70 аралығында вавилон жазбасы кенет қысқарды — жаңа разряд.'],['24.08','Бүкіл есепті екінші рет қайталадым: 43 пен 44 сандарында екі қате табылды.'],['26–27.08','Ондықтар бойынша топтадым: 901, 706, 556, 401, 192. Ондық жүйені формуламен тексердім: 9 + 180 + 3 = 192.'],['28–29.08','Мысыр жүйесі заңдылықтан шығып кетті. Жазуды екі көбейткішке жіктедім: разряд саны × бағасы.'],['30.08','Таза позициялық жүйелер: 580, 272, 192, 185, 181, 141 разряд — болжам дәл орындалды.'],['02–04.09','«Ежелгі сандар дөңгелегін» және майя тақтасын жасадым. Бірінші дөңгелек оқылмады — үлкенірек жасадым.'],['07.09','Эксперимент: 20 қосу мысалы, үш жүйе, үш сынақ. Реттілік әсерін азайту үшін ретін ауыстырдым.'],['09–11.09','Жұмысты рәсімдедім, стенд пен баяндаманы дайындадым.']];
+
+/* ===== Тіл ===== */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let LANG=store.get('zerde-lang','kz');
+const li=()=>LANG==='ru'?1:0;
+const t=k=>T[k]?T[k][li()]:k;
+const tn=s=>T.sysName[s][li()];
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('ru-RU').replace(/ /g,' ');
+const dec2=x=>x.toFixed(2).replace('.',',');
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';const sup=n=>String(n).split('').map(c=>SUP[c]).join('');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function applyLang(){document.documentElement.lang=LANG==='ru'?'ru':'kk';
+ document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=t(e.dataset.i)});
+ document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
+ $('author').textContent=CONFIG.author[LANG];$('credit').textContent=t('credit');
+ renderAll()}
+function renderAll(){renderCover();renderAuthor();renderConvert();renderKeys();renderStudy();renderBases();renderClock();renderRace();renderWheel();renderCard();renderAbout()}
+
+/* ===== 1. Аудармашы ===== */
+let NUM=48;
+const CHIPS=[48,99,888,1999,2026,3888,60,100];
+function terms(n,b){const ds=digits(n,b),L=ds.length;return ds.map((d,i)=>{const p=L-1-i;if(!d)return null;return p===0?String(d):p===1?`${d}×${b}`:`${d}×${b}${sup(p)}`}).filter(Boolean).join(' + ')||'0'}
+function romParts(n){const s=String(n),L=s.length;return s.split('').map((c,i)=>+c?toRoman(+c*10**(L-1-i)):null).filter(Boolean).join(' + ')}
+function avail(s,n){return n>=1&&n<=LIMIT[s]||(n===0&&(s==='dec'||s==='may'||s==='bab'))}
+function renderConvert(){const n=NUM;
+ $('chips').innerHTML=CHIPS.map(c=>`<button class="chip" data-n="${c}">${c}</button>`).join('');
+ $('kzw').innerHTML=`${t('kzWord')} <b>${kazakh(n)}</b> <span class="small mute">— ${t('kzDec')}</span>`;
+ const cnt={};
+ $('sysCards').innerHTML=SYS.map(s=>{const ok=avail(s,n);if(ok)cnt[s]=count(s,n);
+  const pl=ok?places(s,n):0,cost=ok?cnt[s]/pl:0;
+  const form=!ok?'':s==='rom'?romParts(n):`${n} = ${terms(n,BASE[s])}`;
+  return `<div class="card sc" style="--c:var(--c-${s})"><div class="nm"><span>${tn(s)}</span><span>${T.sysKind[s][li()]}</span></div>
+  <div class="gw">${ok?glyphs(s,n):`<span class="na">${s==='rom'?t('notRom'):t('notEgy')}</span>`}</div>
+  ${ok?`<div class="cnt">${cnt[s]}<small>${t('signs')}</small></div><div class="meta"><span>${pl} ${t('placesL')} · ${t('costL')}: ${dec2(cost)}</span><span class="num">${form}</span></div>`:''}</div>`}).join('');
+ const mx=Math.max(...Object.values(cnt));
+ $('raceBars').innerHTML=SYS.filter(s=>cnt[s]!=null).map(s=>`<div class="rb" style="--c:var(--c-${s})"><span>${tn(s)}</span><i style="width:${cnt[s]/mx*100}%"></i><b>${cnt[s]}</b></div>`).join('');
+ $('steps').innerHTML=n<1?'':[2,20,60].map(b=>`<div class="card"><b>${n} → ${b}</b><table>${steps(n,b).map(r=>`<tr><td>${fmt(r[0])} : ${r[1]}</td><td>&nbsp;=&nbsp;${fmt(r[2])}</td><td>&nbsp;${LANG==='ru'?'ост.':'қалдық'} <b>${r[3]}</b></td></tr>`).join('')}</table><div class="small mute" style="margin-top:6px">${t('stepRead')}: <b class="num">${digits(n,b).join(b>10?' : ':'')}</b></div></div>`).join('')}
+function setNum(v){NUM=v;$('numIn').value=v;renderConvert();renderBases()}
+
+/* ===== 2. Ежелгі пернетақта ===== */
+let KS='egy',KB={egy:[0,0,0,0,0,0,0],rom:'',may:[0],bab:[0]},KHIST=[],KTOAST='';
+const KSYS=['egy','rom','may','bab'];
+function kVal(){if(KS==='egy')return KB.egy.reduce((a,c,p)=>a+c*10**p,0);if(KS==='rom')return fromRoman(KB.rom);const b=BASE[KS];return KB[KS].reduce((a,v)=>a*b+v,0)}
+function kPush(){KHIST.push(JSON.stringify(KB));if(KHIST.length>60)KHIST.shift()}
+function kTap(a,b){kPush();KTOAST='';
+ if(KS==='egy'){KB.egy[a]++;for(let p=0;p<6;p++)if(KB.egy[p]>=10){KB.egy[p]-=10;KB.egy[p+1]++;KTOAST=t('carryEgy')}if(KB.egy[6]>9)KB.egy[6]=9}
+ else if(KS==='rom'){if(KB.rom.length<15)KB.rom+=a}
+ else{const pl=KB[KS],bs=BASE[KS];pl[a]+=b;for(let i=pl.length-1;i>=0;i--)if(pl[i]>=bs){pl[i]-=bs;if(i===0){pl.unshift(1);a++}else pl[i-1]++;KTOAST=t('carryPos')}}
+ renderKeys()}
+function kAddPlace(){kPush();if(KB[KS].length<5)KB[KS].unshift(0);renderKeys()}
+function renderKeys(){
+ $('kTabs').innerHTML=KSYS.map(s=>`<button class="${s===KS?'on':''}" style="--c:var(--c-${s})" data-ks="${s}">${tn(s)}</button>`).join('');
+ const v=kVal(),c=`var(--c-${KS})`;let out='',keys='';
+ if(KS==='egy'){out=v?glyphs('egy',v):'';keys=`<div class="keys">${[0,1,2,3,4,5,6].map(p=>`<button class="key" style="--c:${c}" data-k="${p}">${G['e'+p]()}<small>${fmt(10**p)}</small></button>`).join('')}</div>`}
+ else if(KS==='rom'){const ok=v&&toRoman(v)===KB.rom;out=`<span class="txt rom" style="font-size:40px">${KB.rom||'—'}</span>${KB.rom?`<span class="small" style="color:${ok?'var(--ok)':'var(--accent)'}">${ok?t('romOk'):t('romBad')+' '+toRoman(v)}</span>`:''}`;
+  keys=`<div class="keys">${'IVXLCDM'.split('').map(l=>`<button class="key" style="--c:${c}" data-k="${l}"><span class="txt rom" style="font-size:26px">${l}</span><small>${RV[l]}</small></button>`).join('')}</div>`}
+ else{const pl=KB[KS],bs=BASE[KS],L=pl.length,may=KS==='may';
+  out=`<span class="${may?'may':'bab'}">${pl.map(x=>may?`<span class="mplace">${x?`${x%5?grid(G.md().repeat(x%5),x%5):''}${G.mb().repeat(Math.floor(x/5))}`:G.m0()}</span>`:`<span class="bplace">${x?`${rep(G.bt,Math.floor(x/10),3)}${rep(G.bu,x%10,3)}`:G.b0()}</span>`).join('')}</span>`;
+  keys=`<div style="display:flex;flex-direction:column;gap:8px">${pl.map((x,i)=>{const p=L-1-i;return `<div class="plc"><span class="small mute">${t('placeL')} ${p+1} · ×${fmt(bs**p)} · <b class="num">${x}</b></span><div class="keys">${may?`<button class="key" style="--c:${c}" data-k="${i}" data-a="1">${G.md()}<small>+1</small></button><button class="key" style="--c:${c}" data-k="${i}" data-a="5">${G.mb()}<small>+5</small></button>`:`<button class="key" style="--c:${c}" data-k="${i}" data-a="1">${G.bu()}<small>+1</small></button><button class="key" style="--c:${c}" data-k="${i}" data-a="10">${G.bt()}<small>+10</small></button>`}</div></div>`}).join('')}${L<5?`<button class="btn ghost" data-addplace="1" style="align-self:flex-start;font-size:14px;padding:6px 12px">${t('addPlace')}</button>`:''}</div>`}
+ $('kOut').style.setProperty('--c',c);
+ $('kOut').innerHTML=`${out}<div class="val">${fmt(v)}</div><div class="small mute">${t('kzWord')} ${kazakh(v)}</div>`;
+ $('kKeys').innerHTML=keys;$('kToast').textContent=KTOAST}
+
+/* ===== Диаграмма көмекшісі ===== */
+function vbars(svg,data,o){const W=460,H=o.h||230,l=46,r=8,tp=14,bt=30,iw=W-l-r,ih=H-tp-bt,mx=o.max||Math.max(...data.map(d=>d.v)),bw=iw/data.length;
+ const tk=o.ticks||4;let g='';for(let i=0;i<=tk;i++){const y=tp+ih-ih*i/tk;g+=`<line class="grid" x1="${l}" x2="${W-r}" y1="${y}" y2="${y}"/><text x="${l-6}" y="${y+4}" text-anchor="end">${mx<10?dec2(mx*i/tk):fmt(Math.round(mx*i/tk))}</text>`}
+ data.forEach((d,i)=>{const h=ih*d.v/mx,x=l+i*bw;g+=`<rect class="${d.cls||'bar'}" x="${x+bw*.12}" y="${tp+ih-h}" width="${bw*.76}" height="${h}" rx="1.5"><title>${d.label}: ${fmt(Math.round(d.v*100)/100)}</title></rect>`;
+  if(d.mark)g+=`<circle class="mark" cx="${x+bw/2}" cy="${tp+ih-h-7}" r="4"/>`;if(d.tick)g+=`<text x="${x+bw/2}" y="${H-12}" text-anchor="middle">${d.label}</text>`});
+ if(o.ylab)g+=`<text x="${l}" y="10">${o.ylab}</text>`;svg.innerHTML=g}
+
+/* ===== 3. Зерттеуді тексеру ===== */
+const NS=[100,200,500,1000,2026,3999,10000,100000,1000000];
+const ORDER100=['dec','rom','may','bab','egy'];
+function renderStudy(){const N=NS[+$('nRange').value],r=study(N);
+ $('nLabel').textContent='1 … '+fmt(N);
+ $('sTable').innerHTML=`<tr><th>${t('thSys')}</th><th>${t('thSym')}</th><th>${t('thAvg')}</th><th>${t('thPl')}</th><th>${t('thCost')}</th><th>${t('thX')}</th></tr>`+
+  SYS.map(s=>{const x=r[s];return `<tr style="--c:var(--c-${s})"><td><span class="dot"></span>${tn(s)}</td>${x?`<td>${fmt(x.sym)}</td><td>${dec2(x.avg)}</td><td>${fmt(x.pl)}</td><td>${dec2(x.cost)}</td><td>${dec2(x.sym/r.dec.sym)}</td>`:'<td colspan="5" class="mute">—</td>'}</tr>`}).join('');
+ const av=SYS.filter(s=>r[s]),mx=Math.max(...av.map(s=>r[s].avg));let g='';
+ av.forEach((s,i)=>{const y=14+i*44,w=300*r[s].avg/mx;g+=`<text x="0" y="${y+19}">${tn(s)}</text><rect x="96" y="${y}" width="${w}" height="26" rx="4" style="fill:var(--c-${s})"/><text x="${102+w}" y="${y+19}" style="font-weight:700">${dec2(r[s].avg)}</text>`});
+ $('sChart').innerHTML=g+`<text x="96" y="244">${t('thAvg')} (${t('signs')})</text>`;
+ const ord=av.slice().sort((a,b)=>r[a].sym-r[b].sym),ref=ORDER100.filter(s=>r[s]);
+ const same=ord.join()===ref.join();let notes='';
+ if(N===100)notes+=`<div class="verdict">✅ <span><b>${t('matchMine')}</b> 192 · 401 · 901 · 556 · 706</span></div>`;
+ notes+=`<div class="verdict">${ord[0]==='dec'?'✅':'⚠️'} <span>${t('decWins')}: <b>${ord.map(tn).join(' < ')}</b></span></div>`;
+ if(N!==100)notes+=`<div class="verdict">${same?'✅':'🔄'} <span>${t('orderSame')} <b>${same?t('yes'):t('no')}</b></span></div>`;
+ if(N>3999)notes+=`<div class="verdict">ℹ️ <span>${t('romGone')}</span></div>`;
+ if(N>=1000)notes+=`<div class="verdict">ℹ️ <span>${t('egyNote')} (${dec2(r.egy.cost)})</span></div><div class="verdict">ℹ️ <span>${t('babNote')} (${dec2(r.bab.cost)})</span></div>`;
+ $('sNotes').innerHTML=notes}
+
+/* ===== 4. Негіздер ===== */
+const BNAME={2:['екілік','двоичная'],3:['үштік','троичная'],5:['бестік','пятеричная'],8:['сегіздік','восьмеричная'],10:['ондық','десятичная'],12:['он екілік','двенадцатеричная'],16:['он алтылық','шестнадцатеричная'],20:['жиырмалық — майя','двадцатеричная — майя'],60:['алпыстық — вавилон','шестидесятеричная — Вавилон']};
+const DG='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const MINE={2:580,5:272,10:192,16:185,20:181,60:141};
+function renderBases(){const b=+$('bRange').value,n=NUM;
+ $('bLabel').textContent=b+(BNAME[b]?' · '+BNAME[b][li()]:'');
+ const ds=digits(n,b);$('bNumLbl').textContent=`${fmt(n)} — ${t('bNumLbl')} (${ds.length} ${t('placesL')})`;
+ $('bNum').textContent=b<=36?ds.map(d=>DG[d]).join(''):ds.join(' : ');
+ const d1=[];for(let x=2;x<=60;x++)d1.push({v:placesUpTo(100,x),label:String(x),tick:[2,10,20,30,40,50,60].includes(x),cls:x===b?'hl':'bar',mark:MINE[x]!=null});
+ vbars($('bChart1'),d1,{max:600,ticks:6});
+ const d2=[];for(let x=2;x<=24;x++)d2.push({v:x*placesUpTo(1e6,x)/1e6,label:String(x),tick:x<=12||x%4===0,cls:x===b?'hl':'bar'});
+ vbars($('bChart2'),d2,{ticks:4})}
+
+/* ===== 5. Уақыт ===== */
+function renderClock(){const d=new Date(),hm=[d.getHours(),d.getMinutes(),d.getSeconds()],lb=[t('hL'),t('mL'),t('secL')];
+ $('cBab').innerHTML=hm.map((v,i)=>`<div>${glyphs('bab',v)}<small>${v} ${lb[i]}</small></div>`).join('<span class="sep">:</span>');
+ const lc=longCount(d),nm=['бактун','катун','тун','виналь','кин'],pv=['144 000','7 200','360','20','1'];
+ $('cMaya').innerHTML=lc.map((v,i)=>`<div>${glyphs('may',v)}<small>${v}</small><small>${nm[i]}</small></div>`).join('');
+ $('cRom').textContent=`${toRoman(d.getDate())} · ${toRoman(d.getMonth()+1)} · ${toRoman(d.getFullYear())}`;
+ $('cEgy').innerHTML=glyphs('egy',d.getFullYear())}
+
+/* ===== 6. Кім жылдам? ===== */
+const RSYS=['dec','rom','egy'];let RC={phase:'idle'},RARM=false;
+function raceData(){try{return JSON.parse(store.get('zerde-race','[]'))||[]}catch(e){return[]}}
+function rawEgy(c){return `<span class="egy">${[2,1,0].map(p=>c[p]?`<span class="grp">${rep(G['e'+p],c[p],5)}</span>`:'').join('')}</span>`}
+function rStart(){const nm=($('rNm')||{}).value||'';const ord=RSYS.slice();const k=raceData().length%6;const perms=[[0,1,2],[1,2,0],[2,0,1],[0,2,1],[1,0,2],[2,1,0]][k];
+ RC={phase:'run',name:nm.trim().slice(0,24),order:perms.map(i=>ord[i]),si:0,ti:0,tasks:[],time:{dec:0,rom:0,egy:0},errs:0};rNextTask()}
+function rNextTask(){const a=ri(12,68),b=ri(11,59);RC.cur={a,b};RC.inp=RC.order[RC.si]==='egy'?[0,0,0]:'';RC.t0=performance.now();renderRace()}
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function rVal(){const s=RC.order[RC.si];return s==='egy'?RC.inp[0]+RC.inp[1]*10+RC.inp[2]*100:s==='rom'?fromRoman(RC.inp):+RC.inp||0}
+function rKey(k){const s=RC.order[RC.si];if(k==='bk'){if(s==='egy'){for(const p of [0,1,2])if(RC.inp[p]){RC.inp[p]--;break}}else RC.inp=RC.inp.slice(0,-1)}
+ else if(s==='egy')RC.inp[+k]++;else if(RC.inp.length<8)RC.inp+=k;renderRace()}
+function rCheck(){const s=RC.order[RC.si];if(rVal()!==RC.cur.a+RC.cur.b){RC.errs++;const el=$('rAns');if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}const m=$('rMsg');if(m)m.textContent=t('rWrong');return}
+ RC.time[s]+=(performance.now()-RC.t0)/1000;RC.ti++;if(RC.ti>=3){RC.ti=0;RC.si++}
+ if(RC.si>=3){RC.phase='done';const rec={name:RC.name,dec:RC.time.dec/3,rom:RC.time.rom/3,egy:RC.time.egy/3};const all=raceData();all.push(rec);store.set('zerde-race',JSON.stringify(all));RC.last=rec;renderRace();return}
+ rNextTask()}
+function renderRace(){const st=$('rStage');
+ if(RC.phase==='idle')st.innerHTML=`<div class="task"><label class="fld" style="width:100%"><span>${t('rName')}</span><input id="rNm" maxlength="24"></label><button class="btn" id="rGo">${t('rStart')}</button></div>`;
+ else if(RC.phase==='run'){const s=RC.order[RC.si],c=`var(--c-${s})`,{a,b}=RC.cur;
+  const keys=s==='dec'?'1234567890'.split('').map(k=>[k,k]):s==='rom'?'IVXLC'.split('').map(k=>[k,`<span class="txt rom" style="font-size:22px">${k}</span>`]):[[0,G.e0()],[1,G.e1()],[2,G.e2()]];
+  const shown=s==='egy'?rawEgy(RC.inp):`<span class="txt ${s}" style="font-size:30px">${RC.inp||'?'}</span>`;
+  st.innerHTML=`<div class="task" style="--c:${c}"><div class="row" style="justify-content:space-between;width:100%"><b>${tn(s)}</b><span class="small mute">${RC.si*3+RC.ti+1} / 9 ${t('rTask')}</span></div>
+  <div class="prob">${glyphs(s,a)}<span>+</span>${glyphs(s,b)}<span>=</span></div><div class="ans" id="rAns">${shown}</div><div class="small" id="rMsg" style="color:var(--accent);min-height:20px"></div>
+  <div class="keys" style="justify-content:center">${keys.map(k=>`<button class="key" style="--c:${c}" data-rk="${k[0]}">${k[1]}</button>`).join('')}<button class="key" data-rk="bk" style="--c:var(--mute)">⌫</button></div><button class="btn" id="rOk">${t('rCheck')}</button></div>`}
+ else{const l=RC.last;st.innerHTML=`<div class="task"><h3>${t('rDone')}</h3><p>${t('rYour')}:</p>${RSYS.map(s=>`<div class="rb" style="--c:var(--c-${s});width:100%"><span>${tn(s)}</span><i style="width:${l[s]/Math.max(l.dec,l.rom,l.egy)*100}%"></i><b>${dec2(l[s])}${t('sec')}</b></div>`).join('')}<button class="btn" id="rNew">${t('rAgain')}</button></div>`}
+ const all=raceData(),avg=s=>all.length?all.reduce((x,r)=>x+r[s],0)/all.length:0;const groups=[];
+ RSYS.forEach(s=>{groups.push({v:avg(s),label:tn(s),tick:true,cls:'bar'});if(CONFIG.myExperiment)groups.push({v:CONFIG.myExperiment[s]||0,label:t('rMine'),cls:'hl'})});
+ if(all.length||CONFIG.myExperiment)vbars($('rChart'),groups,{h:210,ylab:t('sec')});else $('rChart').innerHTML='';
+ $('rInfo').innerHTML=`${t('rInfo')}: ${all.length}${CONFIG.myExperiment?` · <span style="color:var(--accent)">■</span> ${t('rMine')}`:''}`;
+ $('rReset').textContent=RARM?(LANG==='ru'?'Точно очистить?':'Шынымен тазалау?'):t('rReset');$('rReset').hidden=!all.length}
+
+/* ===== 7. Дөңгелек ===== */
+let WA=0,WDRAG=null,WSPIN=null;
+function wSpin(dir){if(WSPIN)cancelAnimationFrame(WSPIN);const from=WA,to=Math.round((from+dir*(720+Math.random()*1080))/18)*18,D=3200+Math.random()*1300,t0=performance.now();
+ const g0=$('wRot');if(g0)g0.style.transition='none';
+ const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);WA=from+(to-from)*e;const g=$('wRot');if(g)g.style.transform=`rotate(${WA}deg)`;const c=$('wCenter');if(c)c.textContent=wVal();$('wVal').textContent=wVal();
+  if(k<1)WSPIN=requestAnimationFrame(step);else{WSPIN=null;WA=to;renderWheel(false)}};WSPIN=requestAnimationFrame(step)}
+function wVal(){return((Math.round(-WA/18)%20)+20)%20+1}
+function renderWheel(anim){const svg=$('wheelSvg');let g=`<g id="wRot" style="transition:${anim?'transform .35s':'none'};transform:rotate(${WA}deg)">`;
+ g+=`<circle r="200" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><circle r="128" fill="none" stroke="var(--line)"/><circle r="70" fill="var(--paper)" stroke="var(--line)"/>`;
+ for(let i=0;i<20;i++){const a=i*18;g+=`<g transform="rotate(${a})"><line y1="-200" y2="-70" stroke="var(--line)" transform="rotate(9)"/><text y="-168" text-anchor="middle">${i+1}</text><text y="-140" text-anchor="middle" style="font:700 13px var(--display);fill:var(--c-rom)">${toRoman(i+1)}</text><text y="-100" text-anchor="middle" style="font:700 12px var(--mono);fill:var(--c-may)">${i+1<20?'•'.repeat((i+1)%5)+(Math.floor((i+1)/5)?' '+'▬'.repeat(Math.floor((i+1)/5)):''):'•  ◎'}</text></g>`}
+ g+=`</g><path d="M-14 -212 L14 -212 L0 -186 Z" fill="var(--accent)"/><text id="wCenter" y="8" text-anchor="middle" style="font:700 30px var(--mono);fill:var(--accent)">${wVal()}</text>`;
+ svg.innerHTML=g;const v=wVal();$('wVal').textContent=v;
+ $('wSys').innerHTML=SYS.map(s=>`<div class="card" style="--c:var(--c-${s})">${glyphs(s,v)}<span>${tn(s)} · ${count(s,v)} ${t('signs')}</span></div>`).join('')}
+function wAngle(e){const r=$('wheelSvg').getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI}
+
+/* ===== 8. Естелік карта ===== */
+function gsz(svg){const m=svg.match(/width="([\d.]+)" height="([\d.]+)"/);return[+m[1],+m[2]]}
+function place(svg,x,y,col){return svg.replace('<svg ',`<svg x="${x}" y="${y}" `).replace(/currentColor/g,col)}
+function block(fn,k,maxc,col){const s=fn(),[w,h]=gsz(s),cols=k<=maxc?k:Math.ceil(k/2),rows=Math.ceil(k/cols),gp=4;let out='',i=0;
+ for(let r=0;r<rows;r++)for(let c=0;c<cols&&i<k;c++,i++)out+=place(s,c*(w+gp),r*(h+gp),col);return{w:cols*w+(cols-1)*gp,h:rows*h+(rows-1)*gp,svg:out}}
+function hstack(items,gap,align){const H=Math.max(...items.map(b=>b.h));let x=0,out='';for(const b of items){const y=align==='bottom'?H-b.h:(H-b.h)/2;out+=`<g transform="translate(${x},${y})">${b.svg}</g>`;x+=b.w+gap}return{w:x-gap,h:H,svg:out}}
+function vstack(items,gap){const W=Math.max(...items.map(b=>b.w));let y=0,out='';for(const b of items){out+=`<g transform="translate(${(W-b.w)/2},${y})">${b.svg}</g>`;y+=b.h+gap}return{w:W,h:y-gap,svg:out}}
+function layout(sys,n,col){
+ if(sys==='egy'){const ds=String(n).split('').map(Number),L=ds.length;return hstack(ds.map((d,i)=>d?block(G['e'+(L-1-i)],d,4,col):null).filter(Boolean),14,'bottom')}
+ if(sys==='bab')return hstack(digits(n,60).map(v=>v?hstack([Math.floor(v/10)?block(G.bt,Math.floor(v/10),3,col):null,v%10?block(G.bu,v%10,3,col):null].filter(Boolean),4):block(G.b0,1,1,col)),18);
+ if(sys==='may')return vstack(digits(n,20).map(v=>{if(!v)return block(G.m0,1,1,col);const parts=[];if(v%5)parts.push(block(G.md,v%5,4,col));for(let i=0;i<Math.floor(v/5);i++)parts.push(block(G.mb,1,1,col));return vstack(parts,4)}),12)}
+async function drawCard(){const cv=$('cardPrev'),x=cv.getContext('2d'),W=1080,H=1350;
+ const name=($('gName').value||'').trim(),yr=Math.min(3999,Math.max(1,parseInt($('gYear').value)||2026));
+ const cs=getComputedStyle(document.documentElement),col=k=>cs.getPropertyValue(k).trim();
+ const navy='#183152',paper='#f7f3ea',acc='#d9662a',colors={dec:'#8fb8ff',rom:'#d7a6e6',egy:'#f0c45c',may:'#5fe0b8',bab:'#ff9a7f'};
+ x.fillStyle=navy;x.fillRect(0,0,W,H);x.fillStyle=acc;x.fillRect(0,0,W,14);
+ x.fillStyle=acc;x.font='700 30px "PT Sans",sans-serif';x.fillText('«ЗЕРДЕ» · 2026–2027',70,96);
+ x.fillStyle=paper;x.font='700 68px "PT Serif",Georgia,serif';x.fillText(name||'—',70,186,940);
+ x.font='400 34px "PT Sans",sans-serif';x.globalAlpha=.8;x.fillText((LANG==='ru'?'Год ':'')+yr+(LANG==='ru'?' — в пяти системах':' жыл — бес жүйеде'),70,240);x.globalAlpha=1;
+ let y=300;const rowH=180;
+ for(const s of SYS){x.fillStyle=colors[s];x.font='700 26px "PT Sans",sans-serif';x.fillText(tn(s).toUpperCase(),70,y+40);
+  x.globalAlpha=.6;x.fillStyle=paper;x.font='400 22px "PT Sans",sans-serif';x.fillText(count(s,yr)+' '+t('signs'),70,y+74);x.globalAlpha=1;
+  if(s==='dec'||s==='rom'){x.fillStyle=colors[s];x.font=s==='dec'?'700 88px "PT Mono",monospace':'700 64px "PT Serif",serif';x.fillText(s==='dec'?String(yr):toRoman(yr),330,y+90,690)}
+  else{const L=layout(s,yr,colors[s]),sc=Math.min(2.4,690/L.w,(rowH-30)/L.h);const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${L.w*sc}" height="${L.h*sc}" viewBox="0 0 ${L.w} ${L.h}">${L.svg.replace(/ class="gl[^"]*"/g,'').replace(/ aria-hidden="true"/g,'')}</svg>`;
+   const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);try{await im.decode();x.drawImage(im,330,y+(rowH-30-L.h*sc)/2,L.w*sc,L.h*sc)}catch(e){}}
+  x.strokeStyle='rgba(247,243,234,.15)';x.beginPath();x.moveTo(70,y+rowH-10);x.lineTo(W-70,y+rowH-10);x.stroke();y+=rowH}
+ x.fillStyle=paper;x.globalAlpha=.75;x.font='400 24px "PT Sans",sans-serif';x.fillText(t('gFrom'),70,H-60,940);x.globalAlpha=1}
+function renderCard(){if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawCard);else drawCard()}
+
+/* ===== Дараламау (Ереже 4.8, 4.17) ===== */
+function anonStr(x){if(typeof x!=='string')return x;
+ const kzS={'':'','дің':'дың','ге':'ға','ді':'ды','ден':'дан'};
+ const cap=(str,off)=>off===0||/[.!?«]\s*$|—\s*$/.test(str.slice(Math.max(0,off-3),off));
+ x=x.replace(/Алишер(дің|ге|ді|ден)?(?![а-яәіңғүұқөһ])/g,(m,suf,off,str)=>(cap(str,off)?'Автор':'автор')+(kzS[suf||'']??''));
+ x=x.replace(/Алишер(а|у|ом|е)?/g,(m,suf,off,str)=>(cap(str,off)?'Автор':'автор')+(suf||''));
+ return x}
+function anonDeep(o){for(const k in o){if(typeof o[k]==='string')o[k]=anonStr(o[k]);else if(o[k]&&typeof o[k]==='object')anonDeep(o[k])}}
+if(CONFIG.anon){anonDeep(T);anonDeep(DIARY);document.querySelectorAll('.pers').forEach(e=>e.hidden=true)}
+
+/* ===== Мұқаба ===== */
+function renderCover(){const C=CONFIG,k=li(),nm=(C.surname[LANG]?C.surname[LANG]+' ':'')+C.name[LANG];
+ $('cvLead').textContent=t(CONFIG.anon?'cvLeadA':'cvLead');
+ if(CONFIG.anon){$('cvAu').innerHTML=`<span class="role">${t('cv48')}</span><div class="nm" style="font-size:56px;font-family:var(--mono)">48</div>`+['rom','egy','may','bab'].map(x=>`<div class="cv48" style="--c:var(--c-${x})"><span>${tn(x)}</span><span class="g">${glyphs(x,48)}</span><b>${count(x,48)}</b></div>`).join('')}else
+ $('cvAu').innerHTML=`${C.coverPhoto?`<div class="cv-portrait"><img src="${C.coverPhoto}" alt="${esc(nm)}"></div>`:`<div class="au-photo">${C.authorPhoto?`<img src="${C.authorPhoto}" alt="${esc(nm)}">`:esc(C.name[LANG][0])}</div>`}<span class="role">${t('cvRole')}</span><div class="nm">${esc(nm)}</div><div class="sub">${esc(C.gradeLabel[LANG])}<br>${esc(C.school[LANG])}${C.city[LANG]?'<br>'+esc(C.city[LANG]):''}</div>${C.supervisor[LANG]?`<div class="cv-sup">${C.supervisorPhoto?`<img src="${C.supervisorPhoto}" alt="${esc(C.supervisor[LANG])}">`:''}<div><span class="role">${t('cvSup')}</span><b>${esc(C.supervisor[LANG])}</b><span>${esc(C.supervisorRole[LANG])}</span></div></div>`:''}`;
+ $('cvRes').innerHTML=`<b style="color:var(--c-dec)">192</b><span class="vs">vs</span><b style="color:var(--c-egy)">901</b><p>${t('cvRes')}</p>`;
+ $('cvTiles').innerHTML=T.cvT.map(x=>`<a class="cv-tile" href="${x[0]}"><i>${x[1]}</i><span><b>${x[2+k]}</b>${x[4+k]}</span></a>`).join('')}
+
+/* ===== Автор ===== */
+function renderAuthor(){const k=li(),C=CONFIG,nm=(C.surname[LANG]?C.surname[LANG]+' ':'')+C.name[LANG];
+ $('auPhoto').innerHTML=C.authorPhoto?`<img src="${C.authorPhoto}" alt="${esc(nm)}">`:esc(C.name[LANG][0]);
+ $('auId').innerHTML=`<div class="au-name">${esc(nm)}</div><p class="mute" style="margin-top:6px">${esc(C.gradeLabel[LANG])} · ${C.age} ${t('auAge')}${C.school[LANG]?' · '+esc(C.school[LANG]):''}${C.city[LANG]?' · '+esc(C.city[LANG]):''}</p>`;
+ const F=[[C.age,t('fAge')],[C.grade,t('fGrade')],[6,t('fWeeks')],[500,t('fRec')],[5,t('fSys')],[20,t('fExp')]];
+ $('auFacts').innerHTML=F.map(f=>`<div class="fact"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+ $('auStory').innerHTML=T.auStory.map(p=>`<p>${p[k]}</p>`).join('');
+ $('auPath').innerHTML=T.auPath.map(p=>`<div><time>${p[0]}</time><p class="small">${p[1+k]}</p></div>`).join('');
+ $('auCard').innerHTML=T.auCard.map(r=>`<tr><td>${r[k]}</td><td style="white-space:normal;text-align:left">${r[2+k]}</td></tr>`).join('')+(C.supervisor[LANG]?`<tr><td>${t('auSup')}</td><td style="white-space:normal;text-align:left"><span class="sup-row">${C.supervisorPhoto?`<img src="${C.supervisorPhoto}" alt="">`:''}<span>${esc(C.supervisor[LANG])}<br><small>${esc(C.supervisorRole[LANG])}</small></span></span></td></tr>`:'');
+ $('auQuote').innerHTML=`${t('auQuote')}<small>— ${t('auQuoteBy')}</small>`;
+ const ints=C.interests[LANG]||[];$('auIntBox').hidden=!ints.length;$('auInt').innerHTML=ints.map(x=>`<span>${esc(x)}</span>`).join('')}
+
+/* ===== 9. Зерттеу туралы ===== */
+function renderAbout(){const r=study(100),k=li();
+ $('aSteps').innerHTML=T.aDidL.map(s=>`<li>${s[k]}</li>`).join('');
+ const rows=[['dec',10],['rom',7],['egy',4],['may',3],['bab',2]];
+ $('aTable').innerHTML=`<tr><th>${t('thSys')}</th><th>${k?'Разных знаков':'Әртүрлі таңба'}</th><th>${t('thSym')} 1–100</th><th>${t('thPl')}</th><th>${t('thCost')}</th><th>${k?'Компьютер':'Компьютер'}</th></tr>`+
+  rows.map(([s,d])=>`<tr style="--c:var(--c-${s})"><td><span class="dot"></span>${tn(s)}</td><td>${d}</td><td>${r[s].sym}</td><td>${r[s].pl}</td><td>${dec2(r[s].cost)}</td><td style="color:var(--ok)">✓</td></tr>`).join('');
+ $('aConclL').innerHTML=T.aConclL.map(s=>`<li>${s[k]}</li>`).join('');$('aLearnL').innerHTML=T.aLearnL.map(s=>`<li>${s[k]}</li>`).join('');
+ $('aDiaryL').innerHTML=DIARY.map(d=>`<div><time>${d[0]}.2026</time><p class="small">${d[1]}</p></div>`).join('');
+ $('aAchL').innerHTML=CONFIG.achievements.map(a=>`<div><b>${a.d}</b><span>${esc(a[LANG])}</span></div>`).join('');
+ $('aPhotosL').innerHTML=CONFIG.photos.length?CONFIG.photos.map(p=>`<figure style="margin:0"><div class="ph" style="border-style:solid"><img src="${esc(p.src)}" alt="${esc(p[LANG]||'')}"></div><figcaption class="small mute">${esc(p[LANG]||'')}</figcaption></figure>`).join(''):
+  CONFIG.photoSlots.map(p=>`<div class="ph"><div><span>📷</span><span>${esc(p[LANG])}</span><span class="small">${t('phEmpty')}</span></div></div>`).join('')}
+
+/* ===== QR ===== */
+function showQR(){const url=location.href.split('#')[0];try{const q=qrcode(0,'M');q.addData(url);q.make();$('qrBox').innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){$('qrBox').textContent='QR'}$('qrUrl').textContent=url;$('qrOv').hidden=false}
+
+/* ===== Іске қосу ===== */
+function init(){
+ document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;store.set('zerde-lang',LANG);applyLang()});
+ $('numIn').addEventListener('input',e=>{const s=e.target.value.replace(/\D/g,'').slice(0,12);if(e.target.value!==s)e.target.value=s;if(s===''){return}NUM=Math.min(+s,LIMIT.dec);renderConvert();renderBases()});
+ document.addEventListener('click',e=>{const c=e.target.closest('[data-n]');if(c){setNum(+c.dataset.n);return}
+  const ks=e.target.closest('[data-ks]');if(ks){KS=ks.dataset.ks;KTOAST='';renderKeys();return}
+  const k=e.target.closest('[data-k]');if(k&&k.closest('#kKeys')){KS==='rom'?kTap(k.dataset.k):KS==='egy'?kTap(+k.dataset.k):kTap(+k.dataset.k,+k.dataset.a);return}
+  if(e.target.closest('[data-addplace]')){kAddPlace();return}
+  const rk=e.target.closest('[data-rk]');if(rk){rKey(rk.dataset.rk);return}
+  if(e.target.id==='rGo')rStart();if(e.target.id==='rOk')rCheck();if(e.target.id==='rNew'){RC={phase:'idle'};renderRace()}});
+ $('kBack').onclick=()=>{if(KHIST.length){KB=JSON.parse(KHIST.pop());KTOAST='';renderKeys()}};
+ $('kClear').onclick=()=>{kPush();KB={egy:[0,0,0,0,0,0,0],rom:'',may:[0],bab:[0]};KTOAST='';renderKeys()};
+ $('nRange').addEventListener('input',()=>requestAnimationFrame(renderStudy));
+ $('bRange').addEventListener('input',renderBases);
+ $('rReset').onclick=()=>{if(!RARM){RARM=true;renderRace();setTimeout(()=>{RARM=false;renderRace()},4000);return}store.set('zerde-race','[]');RARM=false;renderRace()};
+ $('wPrev').onclick=()=>{WA+=18;renderWheel(true)};$('wNext').onclick=()=>{WA-=18;renderWheel(true)};
+ const ws=$('wheelSvg');ws.addEventListener('pointerdown',e=>{if(WSPIN){cancelAnimationFrame(WSPIN);WSPIN=null}WDRAG={a:wAngle(e),w:WA,s:[[performance.now(),WA]]};ws.setPointerCapture(e.pointerId)});
+ ws.addEventListener('pointermove',e=>{if(!WDRAG)return;const ang=wAngle(e);let d=ang-WDRAG.a;if(d>180)d-=360;if(d<-180)d+=360;WDRAG.a=ang;WA+=d;WDRAG.s.push([performance.now(),WA]);if(WDRAG.s.length>8)WDRAG.s.shift();const r=$('wRot');if(r)r.style.transform=`rotate(${WA}deg)`});
+ ws.addEventListener('pointerup',()=>{if(!WDRAG)return;const s=WDRAG.s,a=s[0],b=s[s.length-1],v=(b[1]-a[1])/Math.max(1,b[0]-a[0]);WDRAG=null;if(Math.abs(v)>.12)wSpin(Math.sign(v));else{WA=Math.round(WA/18)*18;renderWheel(true)}});
+ $('wSpin').onclick=()=>wSpin(Math.random()<.5?-1:1);
+ ws.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){WA-=18;renderWheel(true)}if(e.key==='ArrowLeft'){WA+=18;renderWheel(true)}});ws.tabIndex=0;
+ $('gName').addEventListener('input',renderCard);$('gYear').addEventListener('input',renderCard);
+ $('gSave').onclick=()=>{const cv=$('cardPrev');try{cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='zerde-'+($('gYear').value||'2026')+'.png';document.body.appendChild(a);a.click();a.remove();$('gMsg').textContent=t('gSaved')})}catch(e){$('gMsg').textContent=t('gNoSave')}};
+ $('qrBtn').onclick=showQR;$('qrBtn2').onclick=showQR;$('qrClose').onclick=()=>$('qrOv').hidden=true;$('qrOv').onclick=e=>{if(e.target.id==='qrOv')$('qrOv').hidden=true};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('qrOv').hidden=true;
+  if(RC.phase==='run'&&!e.target.closest('input')){const s=RC.order[RC.si],u=e.key.toUpperCase();if(e.key==='Enter')rCheck();else if(e.key==='Backspace')rKey('bk');else if(s==='dec'&&/^\d$/.test(e.key))rKey(e.key);else if(s==='rom'&&'IVXLC'.includes(u)&&u.length===1)rKey(u)}});
+ applyLang();setInterval(()=>{if(!document.hidden)renderClock()},1000)}
+init();
+</script>
+
+</body></html>
